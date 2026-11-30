@@ -29,7 +29,7 @@
             <div class="stat"><span class="stat__num" id="bmCatCount">19</span><span class="stat__label">网站分类</span></div>
             <div class="stat"><span class="stat__num">2026</span><span class="stat__label">最近更新</span></div>
           </div>
-          <button class="bm-add" id="openAddSite" type="button">
+          <button class="bm-add" id="openAddSite" type="button" hidden>
             <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M8 3.2v9.6M3.2 8h9.6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
             添加网站
           </button>
@@ -52,6 +52,7 @@
         <button class="filter-pill" type="button" data-filter="插画">插画</button>
         <button class="filter-pill" type="button" data-filter="二维码">二维码</button>
         <button class="filter-pill" type="button" data-filter="AI 工具">AI 工具</button>
+        <button class="filter-pill" type="button" data-filter="运营">运营</button>
         <button class="filter-pill" type="button" data-filter="AI 提示词">AI 提示词</button>
         <button class="filter-pill" type="button" data-filter="3D">3D</button>
         <button class="filter-pill" type="button" data-filter="动效">动效</button>
@@ -198,6 +199,24 @@
           </div>
           <span class="site-card__desc">高质量矢量图标库</span>
           <div class="site-card__tags"><span class="site-card__tag">矢量图标</span><span class="site-card__tag">免费</span></div>
+        </a>
+        <a class="site-card" href="https://icons.kubai.design/" target="_blank" rel="noopener" data-cat="图标">
+          <div class="site-card__head">
+            <span class="site-card__logo"><img src="assets/icons/sites/real/kubai-icons.png" alt="Kubai Icons"></span>
+            <span class="site-card__id"><span class="site-card__name">Kubai Icons</span><span class="site-card__url">icons.kubai.design</span></span>
+            <span class="site-card__cat">图标</span>
+          </div>
+          <span class="site-card__desc">开源动态图标库，支持 React、Vue 与 SVG</span>
+          <div class="site-card__tags"><span class="site-card__tag">动态图标</span><span class="site-card__tag">开源</span></div>
+        </a>
+        <a class="site-card" href="https://iconpark.oceanengine.com/home" target="_blank" rel="noopener" data-cat="图标">
+          <div class="site-card__head">
+            <span class="site-card__logo"><img src="assets/icons/sites/real/iconpark.png" alt="IconPark"></span>
+            <span class="site-card__id"><span class="site-card__name">IconPark</span><span class="site-card__url">iconpark.oceanengine.com</span></span>
+            <span class="site-card__cat">图标</span>
+          </div>
+          <span class="site-card__desc">字节跳动开源图标库，多风格多格式</span>
+          <div class="site-card__tags"><span class="site-card__tag">矢量图标</span><span class="site-card__tag">开源</span></div>
         </a>
         <a class="site-card" href="https://github.com" target="_blank" rel="noopener" data-cat="开发工具">
           <div class="site-card__head">
@@ -532,6 +551,114 @@
           <span class="site-card__desc">AI 技能资源目录</span>
           <div class="site-card__tags"><span class="site-card__tag">AI</span><span class="site-card__tag">智能</span></div>
         </a>
+        <a class="site-card" href="https://bixiongai.com/#pricing" target="_blank" rel="noopener" data-cat="AI 工具">
+          <div class="site-card__head">
+            <span class="site-card__logo"><img src="assets/icons/sites/real/bixiongai.png" alt="BiXiongAI"></span>
+            <span class="site-card__id"><span class="site-card__name">BiXiongAI 铅笔熊</span><span class="site-card__url">bixiongai.com</span></span>
+            <span class="site-card__cat">AI 工具</span>
+          </div>
+          <span class="site-card__desc">AI Logo 在线设计生成器，输入品牌名 60 秒生成 24 款 Logo，支持智能改稿与一键去背景</span>
+          <div class="site-card__tags"><span class="site-card__tag">AI</span><span class="site-card__tag">Logo 设计</span></div>
+        </a>
+        <a class="site-card" href="https://www.deepseek.com/" target="_blank" rel="noopener" data-cat="AI 工具">
+          <div class="site-card__head">
+            <span class="site-card__logo"><img src="assets/icons/sites/real/deepseek.png" alt="DeepSeek"></span>
+            <span class="site-card__id"><span class="site-card__name">DeepSeek</span><span class="site-card__url">deepseek.com</span></span>
+            <span class="site-card__cat">AI 工具</span>
+          </div>
+          <span class="site-card__desc">深度求索推出的 AI 对话助手</span>
+          <div class="site-card__tags"><span class="site-card__tag">AI</span><span class="site-card__tag">智能</span></div>
+        </a>
+        <a class="site-card" href="https://tongyi.aliyun.com/" target="_blank" rel="noopener" data-cat="AI 工具">
+          <div class="site-card__head">
+            <span class="site-card__logo"><img src="assets/icons/sites/real/tongyi-qianwen.png" alt="通义千问"></span>
+            <span class="site-card__id"><span class="site-card__name">通义千问</span><span class="site-card__url">tongyi.aliyun.com</span></span>
+            <span class="site-card__cat">AI 工具</span>
+          </div>
+          <span class="site-card__desc">阿里云通义大模型对话助手</span>
+          <div class="site-card__tags"><span class="site-card__tag">AI</span><span class="site-card__tag">智能</span></div>
+        </a>
+        <a class="site-card" href="https://tingwu.aliyun.com/" target="_blank" rel="noopener" data-cat="AI 工具">
+          <div class="site-card__head">
+            <span class="site-card__logo"><img src="assets/icons/sites/real/tongyi-tingwu.png" alt="通义听悟"></span>
+            <span class="site-card__id"><span class="site-card__name">通义听悟</span><span class="site-card__url">tingwu.aliyun.com</span></span>
+            <span class="site-card__cat">AI 工具</span>
+          </div>
+          <span class="site-card__desc">AI 会议纪要与语音转写工具</span>
+          <div class="site-card__tags"><span class="site-card__tag">AI</span><span class="site-card__tag">效率</span></div>
+        </a>
+        <a class="site-card" href="https://www.kimi.com/" target="_blank" rel="noopener" data-cat="AI 工具">
+          <div class="site-card__head">
+            <span class="site-card__logo"><img src="assets/icons/sites/real/kimi.png" alt="Kimi"></span>
+            <span class="site-card__id"><span class="site-card__name">Kimi</span><span class="site-card__url">kimi.com</span></span>
+            <span class="site-card__cat">AI 工具</span>
+          </div>
+          <span class="site-card__desc">月之暗面推出的长文本 AI 助手</span>
+          <div class="site-card__tags"><span class="site-card__tag">AI</span><span class="site-card__tag">智能</span></div>
+        </a>
+        <a class="site-card" href="https://jimeng.jianying.com/" target="_blank" rel="noopener" data-cat="AI 工具">
+          <div class="site-card__head">
+            <span class="site-card__logo"><img src="assets/icons/sites/real/jimeng-ai.png" alt="即梦 AI"></span>
+            <span class="site-card__id"><span class="site-card__name">即梦 AI</span><span class="site-card__url">jimeng.jianying.com</span></span>
+            <span class="site-card__cat">AI 工具</span>
+          </div>
+          <span class="site-card__desc">字节跳动的 AI 图片与视频生成工具</span>
+          <div class="site-card__tags"><span class="site-card__tag">AI</span><span class="site-card__tag">生成</span></div>
+        </a>
+        <a class="site-card" href="https://www.liblib.art/" target="_blank" rel="noopener" data-cat="AI 工具">
+          <div class="site-card__head">
+            <span class="site-card__logo"><img src="assets/icons/sites/real/liblibai.png" alt="LiblibAI"></span>
+            <span class="site-card__id"><span class="site-card__name">LiblibAI</span><span class="site-card__url">liblib.art</span></span>
+            <span class="site-card__cat">AI 工具</span>
+          </div>
+          <span class="site-card__desc">AI 绘画模型社区与在线生成平台</span>
+          <div class="site-card__tags"><span class="site-card__tag">AI</span><span class="site-card__tag">绘画</span></div>
+        </a>
+        <a class="site-card" href="https://wanxiang.aliyun.com/" target="_blank" rel="noopener" data-cat="AI 工具">
+          <div class="site-card__head">
+            <span class="site-card__logo"><img src="assets/icons/sites/real/wanxiang.png" alt="万相营造"></span>
+            <span class="site-card__id"><span class="site-card__name">万相营造</span><span class="site-card__url">wanxiang.aliyun.com</span></span>
+            <span class="site-card__cat">AI 工具</span>
+          </div>
+          <span class="site-card__desc">阿里云万相 AI 视觉创意生成平台</span>
+          <div class="site-card__tags"><span class="site-card__tag">AI</span><span class="site-card__tag">创意</span></div>
+        </a>
+        <a class="site-card" href="https://www.doubao.com/" target="_blank" rel="noopener" data-cat="AI 工具">
+          <div class="site-card__head">
+            <span class="site-card__logo"><img src="assets/icons/sites/real/doubao.png" alt="豆包"></span>
+            <span class="site-card__id"><span class="site-card__name">豆包</span><span class="site-card__url">doubao.com</span></span>
+            <span class="site-card__cat">AI 工具</span>
+          </div>
+          <span class="site-card__desc">字节跳动的 AI 对话助手</span>
+          <div class="site-card__tags"><span class="site-card__tag">AI</span><span class="site-card__tag">智能</span></div>
+        </a>
+        <a class="site-card" href="https://xiumi.us/" target="_blank" rel="noopener" data-cat="运营">
+          <div class="site-card__head">
+            <span class="site-card__logo"><img src="assets/icons/sites/real/xiumi.png" alt="秀米 XIUMI"></span>
+            <span class="site-card__id"><span class="site-card__name">秀米 XIUMI</span><span class="site-card__url">xiumi.us</span></span>
+            <span class="site-card__cat">运营</span>
+          </div>
+          <span class="site-card__desc">微信公众号图文排版与 H5 制作工具</span>
+          <div class="site-card__tags"><span class="site-card__tag">排版</span><span class="site-card__tag">公众号</span></div>
+        </a>
+        <a class="site-card" href="https://www.135editor.com/" target="_blank" rel="noopener" data-cat="运营">
+          <div class="site-card__head">
+            <span class="site-card__logo"><img src="assets/icons/sites/real/135editor.png" alt="135编辑器"></span>
+            <span class="site-card__id"><span class="site-card__name">135编辑器</span><span class="site-card__url">135editor.com</span></span>
+            <span class="site-card__cat">运营</span>
+          </div>
+          <span class="site-card__desc">专业公众号排版与智能 AI 排版工具</span>
+          <div class="site-card__tags"><span class="site-card__tag">排版</span><span class="site-card__tag">公众号</span></div>
+        </a>
+        <a class="site-card" href="https://bj.96weixin.com/" target="_blank" rel="noopener" data-cat="运营">
+          <div class="site-card__head">
+            <span class="site-card__logo"><img src="assets/icons/sites/real/96editor.png" alt="96微信编辑器"></span>
+            <span class="site-card__id"><span class="site-card__name">96微信编辑器</span><span class="site-card__url">bj.96weixin.com</span></span>
+            <span class="site-card__cat">运营</span>
+          </div>
+          <span class="site-card__desc">微信公众号图文排版与多平台内容分发</span>
+          <div class="site-card__tags"><span class="site-card__tag">排版</span><span class="site-card__tag">公众号</span></div>
+        </a>
         <a class="site-card" href="https://midlibrary.io/styles" target="_blank" rel="noopener" data-cat="AI 提示词">
           <div class="site-card__head">
             <span class="site-card__logo"><img src="assets/icons/sites/real/midlibrary.png" alt="Midlibrary"></span>
@@ -774,5 +901,6 @@
 </div>
 <script src="assets/js/shell.js"></script>
 <script src="assets/js/interactions.js"></script>
+<script src="assets/js/spotlight-card.js"></script>
 </body>
 </html>

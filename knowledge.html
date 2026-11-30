@@ -12,7 +12,7 @@
 <link rel="stylesheet" href="assets/css/pages.css">
 </head>
 <body class="kb" data-page="kb">
-<div class="app">
+<div class="app" id="zhailu">
   <main class="main">
     <div class="content">
 
@@ -35,16 +35,13 @@
         <button class="filter-pill is-active" type="button" data-filter="all">全部</button>
         <button class="filter-pill" type="button" data-filter="设计">设计</button>
         <button class="filter-pill" type="button" data-filter="B端设计">B端设计</button>
-        <button class="filter-pill" type="button" data-filter="前端">前端</button>
         <button class="filter-pill" type="button" data-filter="AI">AI</button>
-        <button class="filter-pill" type="button" data-filter="效率">效率</button>
-        <button class="filter-pill" type="button" data-filter="随笔">随笔</button>
       </div>
 
       <!-- 文章列表 / 原创（摘录文章置于首位） -->
       <section class="section" id="yuanchuang" aria-labelledby="kb-latest-title">
         <div class="grid-3">
-          <a class="article-card" id="zhailu" href="excerpt-jd-aigc.html" data-cat="AI">
+          <a class="article-card" href="excerpt-jd-aigc.html" data-cat="AI">
             <div class="article-card__head"><span class="cat-badge cat-ai">AI</span><span class="meta-date">11.20</span></div>
             <span class="article-card__title">京东保险 UED · AIGC 提速案例</span>
             <span class="article-card__desc">京东保险 UED 用 Midjourney 跑通关键词库与素材库，落地商详图、运营页、品牌宣传、营销海报等场景的大厂 AIGC 实践总结。</span>
@@ -128,42 +125,6 @@
             <span class="article-card__desc">入口式布局与「简约、通透、轻科技」的视觉，看不同行业如何做出统一框架下的登录导航。</span>
             <div class="article-card__foot"><span class="meta-date">5 min read</span></div>
           </a>
-          <a class="article-card" href="kb-detail.html" data-cat="前端">
-            <div class="article-card__head"><span class="cat-badge cat-front">前端</span><span class="meta-date">10.27</span></div>
-            <span class="article-card__title">Vue 3 组件设计的 12 个实践要点</span>
-            <span class="article-card__desc">从组合式 API 到插槽设计，提炼可复用的组件构建经验。</span>
-            <div class="article-card__foot"><span class="meta-date">6 min read</span></div>
-          </a>
-          <a class="article-card" href="kb-detail.html" data-cat="设计">
-            <div class="article-card__head"><span class="cat-badge cat-design">设计</span><span class="meta-date">09.30</span></div>
-            <span class="article-card__title">深色模式配色的取舍与心得</span>
-            <span class="article-card__desc">从对比度到层级，聊聊深色界面配色的关键决策。</span>
-            <div class="article-card__foot"><span class="meta-date">7 min read</span></div>
-          </a>
-          <a class="article-card" href="kb-detail.html" data-cat="AI">
-            <div class="article-card__head"><span class="cat-badge cat-ai">AI</span><span class="meta-date">10.15</span></div>
-            <span class="article-card__title">我用 AI 重构工作流的三个月</span>
-            <span class="article-card__desc">从提示词到自动化，记录人机协作的真实收益。</span>
-            <div class="article-card__foot"><span class="meta-date">5 min read</span></div>
-          </a>
-          <a class="article-card" href="kb-detail.html" data-cat="效率">
-            <div class="article-card__head"><span class="cat-badge cat-eff">效率</span><span class="meta-date">09.18</span></div>
-            <span class="article-card__title">我的碎片时间管理系统</span>
-            <span class="article-card__desc">如何把零散时间变成稳定的输入与输出。</span>
-            <div class="article-card__foot"><span class="meta-date">4 min read</span></div>
-          </a>
-          <a class="article-card" href="kb-detail.html" data-cat="随笔">
-            <div class="article-card__head"><span class="cat-badge cat-essay">随笔</span><span class="meta-date">08.28</span></div>
-            <span class="article-card__title">设计师该不该学写代码</span>
-            <span class="article-card__desc">关于设计与技术边界的一点个人思考。</span>
-            <div class="article-card__foot"><span class="meta-date">6 min read</span></div>
-          </a>
-          <a class="article-card" href="kb-detail.html" data-cat="前端">
-            <div class="article-card__head"><span class="cat-badge cat-front">前端</span><span class="meta-date">08.05</span></div>
-            <span class="article-card__title">CSS 容器查询的实战场景</span>
-            <span class="article-card__desc">用容器查询构建真正响应式的组件。</span>
-            <div class="article-card__foot"><span class="meta-date">9 min read</span></div>
-          </a>
         </div>
       </section>
 
@@ -182,5 +143,6 @@
 </div>
 <script src="assets/js/shell.js"></script>
 <script src="assets/js/interactions.js"></script>
+<script src="assets/js/spotlight-card.js"></script>
 </body>
 </html>

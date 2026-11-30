@@ -26,7 +26,7 @@
         <span class="availability"><span class="availability__dot"></span>当前可接单 · Freelance</span>
       </section>
 
-      <!-- 联系双栏 -->
+      <!-- 联系方式 -->
       <section class="contact-cols" aria-label="联系信息">
         <div class="contact-left">
           <h2 class="contact-col-title">联系方式 / CONTACT</h2>
@@ -36,14 +36,14 @@
               <span class="info-row__icon" style="background:#171A15"><img src="assets/icons/i-mail.svg" alt=""></span>
               <span class="info-row__body">
                 <span class="info-row__k">邮箱</span>
-                <span class="info-row__v" id="copyEmail" title="点击复制邮箱" role="button" tabindex="0">hello@lambodesign.com</span>
+                <span class="info-row__v" id="copyEmail" data-copy="492205866@qq.com" title="点击复制邮箱" role="button" tabindex="0">492205866@qq.com</span>
               </span>
             </div>
             <div class="info-row">
               <span class="info-row__icon" style="background:#151A18"><img src="assets/icons/i-chat.svg" alt=""></span>
               <span class="info-row__body">
                 <span class="info-row__k">微信</span>
-                <span class="info-row__v">lambo_design</span>
+                <span class="info-row__v">Rambolan24</span>
               </span>
             </div>
             <div class="info-row">
@@ -56,63 +56,23 @@
           </div>
 
           <div class="social-card">
-            <span class="contact-col-title" style="font-size:13px">找到我 / ONLINE</span>
-            <div class="social-line">
-              <span class="social-line__name">GitHub</span>
-              <a class="social-line__val" href="https://github.com/Rambolan" target="_blank" rel="noopener">Rambolan <img src="assets/icons/i-external.svg" alt=""></a>
-            </div>
-            <div class="social-line">
-              <span class="social-line__name">Gitee</span>
-              <a class="social-line__val" href="https://gitee.com/rambolan24" target="_blank" rel="noopener">rambolan24 <img src="assets/icons/i-external.svg" alt=""></a>
-            </div>
-            <div class="social-line">
-              <span class="social-line__name">掘金</span>
-              <a class="social-line__val" href="https://juejin.cn" target="_blank" rel="noopener">兰博 <img src="assets/icons/i-external.svg" alt=""></a>
-            </div>
-          </div>
-        </div>
-
-        <!-- 留言表单 -->
-        <form class="contact-form" id="contactForm" novalidate>
-          <div class="form-title">
-            <span class="form-title__h">给我留言</span>
-            <span class="form-title__d">填写下面的信息，我会尽快与你取得联系。</span>
-          </div>
-
-          <div class="field-row">
-            <div class="field">
-              <label class="field__label" for="f-name">你的称呼</label>
-              <input class="input" id="f-name" name="name" type="text" placeholder="怎么称呼你" autocomplete="name">
-            </div>
-            <div class="field">
-              <label class="field__label" for="f-email">电子邮箱</label>
-              <input class="input" id="f-email" name="email" type="email" placeholder="name@example.com" autocomplete="email">
-            </div>
-          </div>
-
-          <div class="field">
-            <span class="field__label">合作类型</span>
-            <div class="select" id="coopSelect" role="button" tabindex="0" aria-haspopup="listbox">
-              <span class="select-value placeholder">请选择合作类型</span>
-              <img src="assets/icons/i-chevron.svg" alt="">
-              <div class="select-menu" hidden role="listbox">
-                <span class="select-option" data-value="UI / UX 设计" role="option">UI / UX 设计</span>
-                <span class="select-option" data-value="设计系统搭建" role="option">设计系统搭建</span>
-                <span class="select-option" data-value="前端开发" role="option">前端开发</span>
-                <span class="select-option" data-value="设计咨询" role="option">设计咨询</span>
-                <span class="select-option" data-value="其他合作" role="option">其他合作</span>
+            <span class="contact-col-title">找到我 / ONLINE</span>
+            <div class="social-grid">
+              <div class="social-line">
+                <span class="social-line__name">GitHub</span>
+                <a class="social-line__val" href="https://github.com/Rambolan" target="_blank" rel="noopener">Rambolan <img src="assets/icons/i-external.svg" alt=""></a>
+              </div>
+              <div class="social-line">
+                <span class="social-line__name">Gitee</span>
+                <a class="social-line__val" href="https://gitee.com/rambolan24" target="_blank" rel="noopener">rambolan24 <img src="assets/icons/i-external.svg" alt=""></a>
+              </div>
+              <div class="social-line">
+                <span class="social-line__name">掘金</span>
+                <a class="social-line__val" href="https://juejin.cn" target="_blank" rel="noopener">兰博 <img src="assets/icons/i-external.svg" alt=""></a>
               </div>
             </div>
           </div>
-
-          <div class="field">
-            <label class="field__label" for="f-msg">留言内容</label>
-            <textarea class="textarea" id="f-msg" name="message" placeholder="简单描述一下你的项目或想法..."></textarea>
-          </div>
-
-          <button class="btn" type="submit" style="align-self:flex-start;padding:0 18px;height:44px">发送消息 <img src="assets/icons/i-send.svg" alt="" style="width:15px;height:15px"></button>
-          <p class="form-tip" hidden></p>
-        </form>
+        </div>
       </section>
 
       <!-- 合作流程 -->
