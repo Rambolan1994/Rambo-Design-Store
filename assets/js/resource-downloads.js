@@ -24,21 +24,23 @@
 
   // 大文件分片：点击时才加载 base64 分片，避免拖慢首屏
   var CHUNKS = {
-    'assets/downloads/sketch-2026.3.1.zip': { parts: 2, name: 'Sketch 2026.3.1.dmg' }
+    'assets/downloads/sketch-2026.3.1.zip': { parts: 2, offset: 0, prefix: 'sketch-b64-', name: 'Sketch 2026.3.1.dmg' },
+    'assets/downloads/sculta-main.zip': { parts: 1, offset: 2, prefix: 'sculta-b64-', name: 'sculta-main.zip' }
   };
 
   function downloadChunked(key, cfg, link) {
     var original = link.textContent;
     link.textContent = '准备中…';
+    var base = cfg.offset || 0;
     var need = [];
     for (var i = 0; i < cfg.parts; i++) {
-      if (!window.__LB64__ || !window.__LB64__[i]) need.push(i);
+      if (!window.__LB64__ || !window.__LB64__[base + i]) need.push(i);
     }
     function finish() { link.textContent = original; }
     function build() {
       try {
         var b64 = '';
-        for (var i = 0; i < cfg.parts; i++) b64 += window.__LB64__[i];
+        for (var i = 0; i < cfg.parts; i++) b64 += window.__LB64__[base + i];
         var binary = atob(b64);
         var bytes = new Uint8Array(binary.length);
         for (var j = 0; j < binary.length; j++) bytes[j] = binary.charCodeAt(j);
@@ -57,7 +59,7 @@
     var left = need.length;
     need.forEach(function (i) {
       var s = document.createElement('script');
-      s.src = 'assets/downloads/sketch-b64-' + i + '.js';
+      s.src = 'assets/downloads/' + (cfg.prefix || 'sketch-b64-') + i + '.js';
       s.onload = function () { if (--left === 0) build(); };
       s.onerror = function () { link.textContent = '加载失败'; };
       document.head.appendChild(s);

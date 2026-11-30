@@ -21,8 +21,8 @@
         <h1 class="h-page-title">软件资源</h1>
         <p class="page-head__desc">集中管理实用设计软件，按分类快速检索与取用。</p>
         <div class="resource-stats" aria-label="软件资源概览">
-          <div class="resource-stat"><strong id="rsResourceCount">1</strong><span>个资源</span></div>
-          <div class="resource-stat"><strong id="rsCatCount">1</strong><span>个分类</span></div>
+          <div class="resource-stat"><strong id="rsResourceCount">2</strong><span>个资源</span></div>
+          <div class="resource-stat"><strong id="rsCatCount">2</strong><span>个分类</span></div>
           <div class="resource-stat"><strong>周更</strong><span>更新频率</span></div>
         </div>
       </section>
@@ -32,11 +32,27 @@
         <div class="resource-filters" role="group" aria-label="资源分类筛选">
           <button class="resource-chip is-active" type="button" data-filter="all">全部</button>
           <button class="resource-chip" type="button" data-filter="设计软件">设计软件</button>
+          <button class="resource-chip" type="button" data-filter="建模引擎">建模引擎</button>
         </div>
       </div>
 
       <!-- 资源网格 -->
       <section class="resource-grid" aria-label="软件资源列表">
+        <article class="resource-card" data-cat="建模引擎">
+          <img class="resource-card__thumb" src="assets/images/resource-library/sculta.webp" alt="Sculta 建模引擎预览">
+          <div class="resource-card__body">
+            <div class="resource-card__title-row">
+              <h2 class="resource-card__name">Sculta</h2>
+              <span class="resource-card__tag">建模引擎</span>
+            </div>
+            <p class="resource-card__desc">纯 Rust 无头 3D 建模引擎，约 1.7 MB，面向 AI 智能体提供声明式建模语言、CLI、WASM 与 MCP 服务。</p>
+            <p class="resource-card__meta">1 项资源 · 更新于 2026.12.16</p>
+            <a class="resource-card__download" href="assets/downloads/sculta-main.zip" download aria-label="下载 Sculta 建模引擎源码压缩包">
+              <svg viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M7 2v6.2M4.3 5.7 7 8.4l2.7-2.7M2.4 11.4h9.2" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+              下载
+            </a>
+          </div>
+        </article>
         <article class="resource-card" data-cat="设计软件">
           <img class="resource-card__thumb" src="assets/images/resource-library/sketch.webp" alt="Sketch 2026.3.1 预览">
           <div class="resource-card__body">

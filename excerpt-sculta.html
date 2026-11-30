@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>兰博设计摊</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;900&family=JetBrains+Mono:wght@400;500&family=Noto+Sans+SC:wght@400;500;600;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/tokens.css">
+<link rel="stylesheet" href="assets/css/base.css">
+<link rel="stylesheet" href="assets/css/pages.css">
+</head>
+<body class="article-detail" data-page="kb">
+<div class="app">
+  <main class="main">
+    <div class="content">
+
+      <a class="back-bar" href="knowledge.html#zhailu"><img src="assets/icons/i-arrow-back.svg" alt="">返回摘录</a>
+
+      <div class="article-layout">
+        <!-- 正文栏 -->
+        <article class="article-main">
+          <header class="article-head">
+            <span class="article-cat">摘录 · 开源项目</span>
+            <h1 class="article-title">Sculta：专为 AI 智能体设计的开源 3D 建模引擎</h1>
+            <p class="article-lead">几位开发者觉得 Blender 体积过于庞大，决定用纯 Rust 写一个专为 AI 智能体设计的 3D 建模引擎 Sculta：体积不到 2MB，保留了 3D 内容构建的核心能力，并用声明式语言实现了 AI 驱动的端到端建模工作流。</p>
+            <div class="author-row">
+              <span class="author-avatar">S</span>
+              <div class="author-info"><span class="author-info__name">原文摘录 · 兰博整理</span><span class="author-info__meta">2026.12.16 · 原文摘录 · 5 min read</span></div>
+            </div>
+          </header>
+
+          <div class="article-divider"></div>
+
+          <blockquote class="article-quote">
+            <p>开发 Sculta 的初衷并非简单复刻 Blender，而是探讨当软件使用者变为 AI 智能体时，传统的软件交互形态是否还有必要存在。</p>
+          </blockquote>
+
+          <section class="chapter" id="ch1">
+            <h2 class="chapter__title">01 / 介绍 Sculta 开源项目</h2>
+            <p class="chapter__p">几位国外开发者认为 <span class="mono">Blender</span> 的体积过于庞大，于是决定换一条路线：用纯 Rust 编写专为 AI 智能体设计的 3D 建模引擎 <span class="mono">Sculta</span>。</p>
+            <p class="chapter__p">该项目只保留了构建 3D 内容的核心能力。整个程序体积不到 2MB，但运行效率大幅提升，内存占用也显著降低，甚至无需独立显卡即可完成渲染。</p>
+            <p class="chapter__p">项目开源后，迅速在 GitHub 上收获了超过 1.8 万星标。</p>
+          </section>
+
+          <section class="chapter" id="ch2">
+            <h2 class="chapter__title">02 / 展示基础与高级建模功能</h2>
+            <p class="chapter__p"><span class="mono">Sculta</span> 涵盖了传统 3D 建模中的基础操作，同时也实现了不少高级功能：</p>
+            <ul class="chapter__list">
+              <li><span class="chapter__list-k">基础操作</span>——倒角、抽壳、打孔等传统 3D 建模中的常用命令；</li>
+              <li><span class="chapter__list-k">曲线建模</span>——面向曲线路径的建模能力；</li>
+              <li><span class="chapter__list-k">螺旋螺纹齿轮生成</span>——程序化生成螺纹、齿轮等复杂结构；</li>
+              <li><span class="chapter__list-k">环形阵列</span>——围绕中心轴复制排布零部件；</li>
+              <li><span class="chapter__list-k">高级变形</span>——弯曲、扭曲、渐缩等变形操作。</li>
+            </ul>
+            <p class="chapter__p">这些能力让引擎能够胜任多种复杂 3D 资产的构建需求：从机械齿轮、机器人零部件，到建筑模型、游戏道具。</p>
+          </section>
+
+          <section class="chapter" id="ch3">
+            <h2 class="chapter__title">03 / 讲解材质设置与模型导出</h2>
+            <p class="chapter__p">引擎支持为模型设置颜色、金属度、粗糙度等材质属性，并内置了不依赖 GPU 的预览渲染器。</p>
+            <p class="chapter__p">借助内置渲染器，用户可直接生成多视角预览图，或带尺寸标注的工程图纸。在严格模式下，引擎还能自动回滚不符合几何约束的建模操作。</p>
+            <p class="chapter__p">建模完成后，模型可直接导出为 <span class="mono">GLB</span>、<span class="mono">STL</span>、<span class="mono">3MF</span> 等主流格式，无缝对接后续的游戏引擎导入或 3D 打印工作流。</p>
+          </section>
+
+          <section class="chapter" id="ch4">
+            <h2 class="chapter__title">04 / 演示声明式建模与 AI 工作流</h2>
+            <p class="chapter__p">为了改变传统的 AI 3D 建模方式，团队专门设计了声明式建模语言 <span class="mono">Sculta-Pipe</span>，并提供 <span class="mono">MCP</span> 接口。</p>
+            <p class="chapter__p">用户只需将其接入 <span class="mono">Claude Code</span> 等 AI 助手，通过自然语言描述建模需求，即可交由 AI 智能体自主完成后续的建模、修改、检查、预览及导出全流程。</p>
+            <div class="quote-card">
+              <span class="quote-card__t">「 声明式建模语言 Sculta-Pipe + MCP 接口：用自然语言描述需求，让 AI 智能体自主完成建模、修改、检查、预览与导出。 」</span>
+              <span class="quote-card__by">— 原文要点整理</span>
+            </div>
+          </section>
+
+          <section class="chapter" id="ch5">
+            <h2 class="chapter__title">05 / 探讨 AI 时代的软件形态</h2>
+            <p class="chapter__p">开发 <span class="mono">Sculta</span> 的初衷并非简单复刻 Blender，而是探讨一个更底层的问题：当软件使用者变为 AI 智能体时，传统的软件交互形态是否还有必要存在？</p>
+            <p class="chapter__p">对于 AI 而言，复杂的操作界面反而是负担。<span class="mono">Sculta</span> 旨在为其提供足够轻量、高效且能精准控制的底层工具。</p>
+            <p class="chapter__p">目前项目已完全开源，感兴趣的用户可自行部署体验。</p>
+            <p class="chapter__p">想知道怎么把 Sculta 接入 Claude Code 或本地 AI 助手，用自然语言直接建模吗？</p>
+          </section>
+
+          <div class="article-tags">
+            <span class="article-tags__label">标签</span>
+            <span class="chip chip--blue">开源项目</span>
+            <span class="chip">Rust</span>
+            <span class="chip chip--purple">AI 智能体</span>
+            <span class="chip">3D 建模</span>
+            <span class="chip">MCP</span>
+            <span class="chip chip--orange">声明式建模</span>
+          </div>
+        </article>
+
+        <!-- 右侧目录 -->
+        <aside class="toc" aria-label="文章目录">
+          <span class="toc__label">目录 / CONTENTS</span>
+          <nav class="toc__list">
+            <span class="toc__link is-active" data-target="ch1">01&nbsp;&nbsp;介绍 Sculta 开源项目</span>
+            <span class="toc__link" data-target="ch2">02&nbsp;&nbsp;展示基础与高级建模功能</span>
+            <span class="toc__link" data-target="ch3">03&nbsp;&nbsp;讲解材质设置与模型导出</span>
+            <span class="toc__link" data-target="ch4">04&nbsp;&nbsp;演示声明式建模与 AI 工作流</span>
+            <span class="toc__link" data-target="ch5">05&nbsp;&nbsp;探讨 AI 时代的软件形态</span>
+          </nav>
+          <div class="toc__divider"></div>
+          <span class="toc__meta">文章信息</span>
+          <span class="toc__meta-v">整理 2026.12.16</span>
+          <span class="toc__meta-v">阅读时长 5 分钟</span>
+          <span class="toc__meta-v toc__meta-v--accent">分类 · 开源项目</span>
+        </aside>
+      </div>
+
+    </div>
+  </main>
+</div>
+<script src="assets/js/shell.js"></script>
+<script src="assets/js/spotlight-card.js"></script>
+<script src="assets/js/interactions.js"></script>
+</body>
+</html>
