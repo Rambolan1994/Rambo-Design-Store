@@ -420,7 +420,7 @@ window.LamboUI = (function () {
     var btn = document.getElementById('copyEmail');
     if (!btn) return;
     btn.addEventListener('click', function () {
-      var mail = 'hello@lambodesign.com';
+      var mail = btn.getAttribute('data-copy') || btn.textContent.trim();
       if (navigator.clipboard && navigator.clipboard.writeText) {
         navigator.clipboard.writeText(mail).then(function () { flash(btn); });
       } else {

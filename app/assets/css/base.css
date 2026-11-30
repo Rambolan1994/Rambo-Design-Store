@@ -38,7 +38,8 @@ img{display:block;max-width:100%;}
 }
 .sidebar__logo{
   display:flex;align-items:center;gap:12px;
-  padding:30px 24px;
+  height:var(--topbar-h);flex:0 0 var(--topbar-h);
+  box-sizing:border-box;padding:0 24px;
 }
 .logo-mark{width:40px;height:40px;flex:0 0 40px;}
 .logo-mark img{width:40px;height:40px;}
@@ -277,7 +278,7 @@ img{display:block;max-width:100%;}
     flex-direction:row;align-items:center;justify-content:space-between;
     padding:0 18px;border-right:0;border-bottom:1px solid var(--line);
   }
-  .sidebar__logo{padding:14px 0;}
+  .sidebar__logo{height:auto;flex:none;padding:14px 0;}
   .sidebar__divider,.sidebar__spacer,.sidebar__foot{display:none;}
 
   /* —— 汉堡包按钮 —— */
