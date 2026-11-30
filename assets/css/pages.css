@@ -487,6 +487,21 @@
 /* ========== 网站收藏页 ========== */
 .bookmarks .content{gap:40px;}
 .site-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;}
+/* —— 宽屏响应式：消除超宽屏两侧留白，同时避免卡片随视口过度拉伸 —— */
+/* 主区宽度 = 视口 - 侧栏248px；视口≥1848px 时 .content 的 1600px 上限开始生效并居中留白，
+   收藏页取消该上限，让内容填满可用宽度（topbar 本身无上限，取消后二者左右对齐）。 */
+@media (min-width:1848px){
+  .bookmarks .content{max-width:none;}
+}
+/* 桌面宽屏：列数随可用宽度自增，卡片保持 340px 起的最小舒适宽度，
+   1440px 仍为 3 列（每列约 352px），1920px 4 列、2560px 6 列，不再无限拉伸。 */
+@media (min-width:1101px){
+  .site-grid{grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));}
+}
+/* 中小桌面：侧栏仍占 248px，可用宽度不足 800px，两列比三列更协调。 */
+@media (min-width:861px) and (max-width:1100px){
+  .site-grid{grid-template-columns:repeat(2,minmax(0,1fr));}
+}
 .site-card{
   display:flex;flex-direction:column;gap:14px;padding:20px;
   background:var(--bg-card);border:1px solid var(--line);border-radius:var(--r-6);
