@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>图片编辑 · 兰博设计摊</title>
+<title>兰博设计摊</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;900&family=JetBrains+Mono:wght@400;500&family=Noto+Sans+SC:wght@400;500;600;700;900&display=swap" rel="stylesheet">
@@ -27,97 +27,45 @@
         <p class="ie-head__desc">上传图片后进行裁剪、旋转、压缩与格式转换，所有处理均在浏览器本地完成，不上传任何图片。</p>
       </section>
 
-      <!-- ===== 视图一：工具列表 ===== -->
-      <section class="ie-work" id="ieWorkList">
+      <section class="ie-work" id="ieWork">
 
-        <!-- 左：画布卡 -->
-        <div class="ie-canvas">
+        <!-- 画布：工具列表 -->
+        <div class="ie-canvas ie-stage-list" id="ieWorkList">
           <div class="ie-canvas__head">
             <div class="ie-canvas__title"><span class="ie-canvas__dot"></span>图片画布</div>
             <span class="ie-canvas__badge" id="ieBadge">等待上传</span>
           </div>
-
           <div class="ie-canvas__stage" id="ieStage">
-            <div class="ie-canvas__placeholder" id="iePlaceholder"><span>图片预览</span></div>
             <img class="ie-canvas__image" id="ieImage" alt="已上传的图片预览">
             <p class="ie-canvas__hint" id="ieHint">点击或拖拽图片到此处上传</p>
             <input type="file" id="ieFile" accept="image/*" hidden>
           </div>
-
           <div class="ie-canvas__foot">
             <div class="ie-canvas__tools">
-              <button class="ie-mini-btn" type="button" data-act="zoom-out" aria-label="缩小">缩小</button>
-              <button class="ie-mini-btn" type="button" data-act="zoom-in" aria-label="放大">放大</button>
-              <button class="ie-mini-btn" type="button" data-act="fit" aria-label="适应画布">适应画布</button>
-              <button class="ie-mini-btn" type="button" data-act="reset" aria-label="重置">重置</button>
+              <button class="ie-mini-btn" type="button" data-act="zoom-out">缩小</button>
+              <button class="ie-mini-btn" type="button" data-act="zoom-in">放大</button>
+              <button class="ie-mini-btn" type="button" data-act="fit">适应画布</button>
+              <button class="ie-mini-btn" type="button" data-act="reset">重置</button>
             </div>
+            <span class="ie-canvas__file" id="ieFileInfo">JPG · 2.4 MB</span>
             <span class="ie-canvas__size" id="ieSize">1920 × 1080 px</span>
           </div>
         </div>
 
-        <!-- 右：编辑面板 -->
-        <aside class="ie-panel">
-          <div class="ie-panel__head">
-            <span class="kicker">EDIT TOOLS</span>
-            <h2 class="ie-panel__title">编辑工具</h2>
-            <p class="ie-panel__desc">选择工具对当前图片进行处理</p>
-          </div>
-
-          <div class="ie-tools" role="group" aria-label="编辑工具列表">
-            <button class="ie-tool" type="button" data-tool="裁剪">
-              <span class="ie-tool__ico">裁</span>
-              <span class="ie-tool__meta"><strong>裁剪</strong><small>自由比例裁剪与固定尺寸</small></span>
-              <span class="ie-tool__arrow" aria-hidden="true">›</span>
-            </button>
-            <button class="ie-tool" type="button" data-tool="旋转翻转">
-              <span class="ie-tool__ico">转</span>
-              <span class="ie-tool__meta"><strong>旋转翻转</strong><small>任意角度旋转与镜像翻转</small></span>
-              <span class="ie-tool__arrow" aria-hidden="true">›</span>
-            </button>
-            <button class="ie-tool" type="button" data-tool="图片压缩">
-              <span class="ie-tool__ico">压</span>
-              <span class="ie-tool__meta"><strong>图片压缩</strong><small>调整画质与文件体积</small></span>
-              <span class="ie-tool__arrow" aria-hidden="true">›</span>
-            </button>
-            <button class="ie-tool" type="button" data-tool="格式转换">
-              <span class="ie-tool__ico">式</span>
-              <span class="ie-tool__meta"><strong>格式转换</strong><small>JPG / PNG / WebP 互转</small></span>
-              <span class="ie-tool__arrow" aria-hidden="true">›</span>
-            </button>
-            <button class="ie-tool" type="button" data-tool="智能抠图">
-              <span class="ie-tool__ico">抠</span>
-              <span class="ie-tool__meta"><strong>智能抠图</strong><small>一键移除图片背景</small></span>
-              <span class="ie-tool__arrow" aria-hidden="true">›</span>
-            </button>
-          </div>
-
-          <button class="ie-export" type="button" id="ieExport">
-            <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M8 2.5V10M8 10L5 7M8 10L11 7M2.5 11.5V13H13.5V11.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
-            <span>导出图片</span>
-          </button>
-        </aside>
-      </section>
-
-      <!-- ===== 视图二：裁剪工具 ===== -->
-      <section class="ie-work ie-crop-work" id="ieWorkCrop">
-
-        <!-- 左：裁剪画布卡 -->
-        <div class="ie-crop-canvas">
+        <!-- 画布：裁剪 -->
+        <div class="ie-canvas ie-crop-canvas ie-stage-crop" id="ieWorkCrop">
           <div class="ie-canvas__head">
             <div class="ie-canvas__title"><span class="ie-canvas__dot"></span>图片画布</div>
             <span class="ie-crop-badge">裁剪中</span>
           </div>
-
           <div class="ie-crop-stage" id="ieCropStage">
             <div class="ie-crop-photo" id="ieCropPhoto">
               <img class="ie-crop-photo__img" id="ieCropImage" alt="裁剪预览">
               <span class="ie-crop-photo__ph" id="ieCropPlaceholder">示例图片</span>
-
               <div class="ie-crop-mask ie-crop-mask--top"></div>
               <div class="ie-crop-mask ie-crop-mask--bottom"></div>
               <div class="ie-crop-mask ie-crop-mask--left"></div>
               <div class="ie-crop-mask ie-crop-mask--right"></div>
-
               <div class="ie-crop-box" id="ieCropBox">
                 <span class="ie-crop-grid-v ie-crop-grid-v--1"></span>
                 <span class="ie-crop-grid-v ie-crop-grid-v--2"></span>
@@ -132,126 +80,26 @@
           </div>
         </div>
 
-        <!-- 右：裁剪面板 -->
-        <aside class="ie-crop-panel">
-          <div class="ie-crop-panel__head">
-            <button class="ie-crop-back" type="button" id="ieCropBack" aria-label="返回工具列表">
-              <svg width="16" height="16" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M11 7H3M3 7L6.5 3.5M3 7L6.5 10.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
-            </button>
-            <h2>裁剪</h2>
-          </div>
-
-          <div class="ie-crop-card">
-            <span class="ie-crop-card__label">裁剪比例</span>
-            <div class="ie-crop-chips" id="ieCropChips" role="group" aria-label="裁剪比例">
-              <button class="ie-crop-chip" type="button" data-ratio="free">自由</button>
-              <button class="ie-crop-chip" type="button" data-ratio="origin">原图</button>
-              <button class="ie-crop-chip" type="button" data-ratio="1:1">1:1</button>
-              <button class="ie-crop-chip" type="button" data-ratio="4:3">4:3</button>
-              <button class="ie-crop-chip" type="button" data-ratio="3:4">3:4</button>
-              <button class="ie-crop-chip is-active" type="button" data-ratio="16:9">16:9</button>
-              <button class="ie-crop-chip" type="button" data-ratio="9:16">9:16</button>
-              <button class="ie-crop-chip" type="button" data-ratio="3:2">3:2</button>
-            </div>
-          </div>
-
-          <div class="ie-crop-card">
-            <span class="ie-crop-card__label">裁剪尺寸（px）</span>
-            <div class="ie-crop-wh">
-              <label class="ie-crop-wh__field"><span>W</span><input type="number" id="ieCropW" value="520" min="1" aria-label="裁剪宽度"></label>
-              <label class="ie-crop-wh__field"><span>H</span><input type="number" id="ieCropH" value="292" min="1" aria-label="裁剪高度"></label>
-            </div>
-            <label class="ie-crop-lock"><input type="checkbox" id="ieCropLock" checked><span class="ie-crop-lock__box"></span><span>锁定当前比例</span></label>
-          </div>
-
-          <div class="ie-crop-card ie-crop-card--tools">
-            <div class="ie-crop-rotate">
-              <button type="button" data-rot="left">↶ 左旋</button>
-              <button type="button" data-rot="right">↷ 右旋</button>
-              <button type="button" data-rot="hflip">⇋ 水平翻转</button>
-              <button type="button" data-rot="vflip">⇅ 垂直翻转</button>
-            </div>
-          </div>
-
-          <button class="ie-crop-apply" type="button" id="ieCropApply">
-            <svg width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8.5L6.3 11.5L13 4.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
-            <span>应用裁剪</span>
-          </button>
-        </aside>
-      </section>
-
-      <!-- ===== 视图三：旋转翻转工具 ===== -->
-      <section class="ie-work ie-rotate-work" id="ieWorkRotate">
-
-        <!-- 左：旋转画布卡 -->
-        <div class="ie-rotate-canvas">
+        <!-- 画布：旋转翻转 -->
+        <div class="ie-canvas ie-rotate-canvas ie-stage-rotate" id="ieWorkRotate">
           <div class="ie-canvas__head">
             <div class="ie-canvas__title"><span class="ie-canvas__dot"></span>图片画布</div>
             <span class="ie-rotate-badge" id="ieRotateBadge">旋转 0°</span>
           </div>
-
           <div class="ie-rotate-stage">
             <div class="ie-rotate-photo" id="ieRotatePhoto">
               <img class="ie-rotate-photo__img" id="ieRotateImage" alt="旋转预览">
               <span class="ie-rotate-photo__ph" id="ieRotatePlaceholder">示例图片</span>
             </div>
-            <p class="ie-rotate-hint">旋转角度将实时应用到此图片</p>
           </div>
         </div>
 
-        <!-- 右：旋转设置面板 -->
-        <aside class="ie-rotate-panel">
-          <div class="ie-rotate-panel__head">
-            <button class="ie-rotate-back" type="button" id="ieRotateBack" aria-label="返回工具列表">
-              <svg width="16" height="16" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M11 7H3M3 7L6.5 3.5M3 7L6.5 10.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
-            </button>
-            <h2>旋转设置</h2>
-          </div>
-
-          <div class="ie-rotate-card">
-            <span class="ie-rotate-card__label">旋转角度</span>
-            <label class="ie-rotate-angle">
-              <input type="number" id="ieRotateAngle" min="0" max="360" step="1" value="0" aria-label="旋转角度">
-              <span class="ie-rotate-angle__unit">°</span>
-            </label>
-            <input class="ie-rotate-slider" type="range" id="ieRotateSlider" min="0" max="360" step="1" value="0" aria-label="旋转角度滑条">
-            <div class="ie-rotate-ticks" id="ieRotateTicks" role="group" aria-label="快捷角度">
-              <button class="is-active" type="button" data-angle="0">0°</button>
-              <button type="button" data-angle="90">90°</button>
-              <button type="button" data-angle="180">180°</button>
-              <button type="button" data-angle="270">270°</button>
-            </div>
-            <div class="ie-rotate-quick">
-              <button type="button" data-rot="left">↶ 左旋 90°</button>
-              <button type="button" data-rot="right">↷ 右旋 90°</button>
-            </div>
-          </div>
-
-          <div class="ie-rotate-card">
-            <span class="ie-rotate-card__label">镜像翻转</span>
-            <div class="ie-rotate-flips">
-              <button type="button" data-flip="h">⇋ 水平翻转</button>
-              <button type="button" data-flip="v">⇅ 垂直翻转</button>
-            </div>
-          </div>
-
-          <div class="ie-rotate-actions">
-            <button class="ie-rotate-reset" type="button" id="ieRotateReset">重置</button>
-            <button class="ie-rotate-apply" type="button" id="ieRotateApply">应用旋转</button>
-          </div>
-        </aside>
-      </section>
-
-      <!-- ===== 视图四：图片压缩工具 ===== -->
-      <section class="ie-work ie-compress-work" id="ieWorkCompress">
-
-        <!-- 左：压缩对比画布卡 -->
-        <div class="ie-compress-canvas">
+        <!-- 画布：压缩 -->
+        <div class="ie-canvas ie-compress-canvas ie-stage-compress" id="ieWorkCompress">
           <div class="ie-canvas__head">
             <div class="ie-canvas__title"><span class="ie-canvas__dot"></span>图片画布</div>
             <span class="ie-compress-badge" id="ieCompressBadge">预计节省 62%</span>
           </div>
-
           <div class="ie-compress-stage">
             <div class="ie-compare">
               <div class="ie-compare__side">
@@ -262,9 +110,7 @@
                 </div>
                 <span class="ie-compare__size" id="ieBeforeSize">2.4 MB</span>
               </div>
-
               <span class="ie-compare__arrow" aria-hidden="true">→</span>
-
               <div class="ie-compare__side">
                 <span class="ie-compare__label is-after">压缩后</span>
                 <div class="ie-compare__photo" id="ieAfterPhoto">
@@ -277,38 +123,226 @@
           </div>
         </div>
 
-        <!-- 右：压缩设置面板 -->
-        <aside class="ie-compress-panel">
-          <div class="ie-compress-panel__head">
-            <button class="ie-compress-back" type="button" id="ieCompressBack" aria-label="返回工具列表">
-              <svg width="16" height="16" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M11 7H3M3 7L6.5 3.5M3 7L6.5 10.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
-            </button>
-            <h2>图片压缩</h2>
+        <!-- 画布：格式转换 -->
+        <div class="ie-canvas ie-format-canvas ie-stage-format" id="ieWorkFormat">
+          <div class="ie-canvas__head">
+            <div class="ie-canvas__title"><span class="ie-canvas__dot"></span>图片画布</div>
+            <span class="ie-format-badge" id="ieFormatBadge">JPG → WebP</span>
           </div>
-
-          <div class="ie-compress-card">
-            <div class="ie-compress-row">
-              <span class="ie-compress-card__label">图片质量</span>
-              <span class="ie-compress-quality" id="ieQualityValue">75%</span>
-            </div>
-            <input class="ie-compress-slider" type="range" id="ieQualitySlider" min="10" max="100" step="1" value="75" aria-label="图片质量">
-            <div class="ie-compress-ticks"><span>更小</span><span>更清晰</span></div>
-          </div>
-
-          <div class="ie-compress-card">
-            <span class="ie-compress-card__label">输出尺寸</span>
-            <div class="ie-compress-wh">
-              <label class="ie-compress-wh__field"><input type="number" id="ieCompressW" value="1920" min="1" aria-label="输出宽度"><span>px</span></label>
-              <label class="ie-compress-wh__field"><input type="number" id="ieCompressH" value="1080" min="1" aria-label="输出高度"><span>px</span></label>
-            </div>
-            <div class="ie-compress-stats">
-              <span id="ieOriginalSize">原始 2.4 MB</span>
-              <span class="is-after" id="ieEstimatedSize">≈ 0.9 MB</span>
+          <div class="ie-format-stage">
+            <div class="ie-format-flow">
+              <div class="ie-format-side">
+                <span class="ie-format-side__label">源文件</span>
+                <div class="ie-format-photo" id="ieFormatFromPhoto">
+                  <img class="ie-format-photo__img" id="ieFormatFromImage" alt="源图片预览">
+                  <span class="ie-format-photo__ph" id="ieFormatFromPh">JPG 原图</span>
+                </div>
+                <span class="ie-format-tag" id="ieFormatFromTag">JPG</span>
+              </div>
+              <span class="ie-format-arrow" aria-hidden="true">→</span>
+              <div class="ie-format-side">
+                <span class="ie-format-side__label is-to">转换结果</span>
+                <div class="ie-format-photo is-to" id="ieFormatToPhoto">
+                  <img class="ie-format-photo__img" id="ieFormatToImage" alt="转换结果预览">
+                  <span class="ie-format-photo__ph" id="ieFormatToPh">WebP 结果</span>
+                </div>
+                <span class="ie-format-tag is-to" id="ieFormatToTag">WebP</span>
+              </div>
             </div>
           </div>
+        </div>
 
-          <button class="ie-compress-apply" type="button" id="ieCompressApply">开始压缩</button>
+        <!-- 画布：智能抠图 -->
+        <div class="ie-canvas ie-cutout-canvas ie-stage-cutout" id="ieWorkCutout">
+          <div class="ie-canvas__head">
+            <div class="ie-canvas__title"><span class="ie-canvas__dot"></span>图片画布</div>
+            <span class="ie-cutout-badge" id="ieCutoutBadge">等待抠图</span>
+          </div>
+          <div class="ie-cutout-stage" id="ieCutoutStage">
+            <div class="ie-cutout-upload" id="ieCutoutUpload" role="button" tabindex="0" aria-label="上传图片">
+              <span class="ie-cutout-upload__icon">
+                <svg viewBox="0 0 48 48" fill="none" aria-hidden="true">
+                  <rect x="5" y="9" width="38" height="30" rx="5" stroke="currentColor" stroke-width="1.6"/>
+                  <path d="M5 32l9-9 7 7 6-6 16 16" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+                  <circle cx="33" cy="18" r="3" stroke="currentColor" stroke-width="1.6"/>
+                  <path d="M24 4v9M20 7l4-4 4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </span>
+              <span class="ie-cutout-upload__title">点击上传图片开始抠图</span>
+              <span class="ie-cutout-upload__hint">也可以复制粘贴（⌘V）或将图片拖拽到此处</span>
+            </div>
+            <div class="ie-cutout-checker" id="ieCutoutChecker">
+              <div class="ie-cutout-photo" id="ieCutoutPhoto">
+                <canvas id="ieCutoutCanvas" aria-label="抠图预览"></canvas>
+                <span class="ie-cutout-photo__ph" id="ieCutoutPh">抠图主体</span>
+              </div>
+            </div>
+            <p class="ie-cutout-tip">深色棋盘格区域表示已移除的透明背景</p>
+          </div>
+        </div>
+
+        <!-- 右侧编辑面板（所有工具共用） -->
+        <aside class="ie-panel" id="iePanel">
+          <div class="ie-panel__head">
+            <span class="kicker" id="iePanelKicker">EDIT TOOLS</span>
+            <h2 class="ie-panel__title" id="iePanelTitle">编辑工具</h2>
+            <p class="ie-panel__desc" id="iePanelDesc">选择工具对当前图片进行处理</p>
+          </div>
+
+          <div class="ie-tools" role="group" aria-label="编辑工具列表">
+            <button class="ie-tool" type="button" data-tool="抠图">抠图</button>
+            <button class="ie-tool" type="button" data-tool="转换">转换</button>
+            <button class="ie-tool" type="button" data-tool="压缩">压缩</button>
+            <button class="ie-tool" type="button" data-tool="裁剪">裁剪</button>
+            <button class="ie-tool" type="button" data-tool="翻转">翻转</button>
+          </div>
+
+          <!-- 裁剪设置 -->
+          <div class="ie-panel-settings" data-panel="crop">
+            <div class="ie-crop-card">
+              <span class="ie-crop-card__label">裁剪比例</span>
+              <div class="ie-crop-chips" id="ieCropChips" role="group" aria-label="裁剪比例">
+                <button class="ie-crop-chip" type="button" data-ratio="free">自由</button>
+                <button class="ie-crop-chip" type="button" data-ratio="origin">原图</button>
+                <button class="ie-crop-chip" type="button" data-ratio="1:1">1:1</button>
+                <button class="ie-crop-chip" type="button" data-ratio="4:3">4:3</button>
+                <button class="ie-crop-chip" type="button" data-ratio="3:4">3:4</button>
+                <button class="ie-crop-chip is-active" type="button" data-ratio="16:9">16:9</button>
+                <button class="ie-crop-chip" type="button" data-ratio="9:16">9:16</button>
+                <button class="ie-crop-chip" type="button" data-ratio="3:2">3:2</button>
+              </div>
+            </div>
+            <div class="ie-crop-card">
+              <span class="ie-crop-card__label">裁剪尺寸（px）</span>
+              <div class="ie-crop-wh">
+                <label class="ie-crop-wh__field"><span>W</span><input type="number" id="ieCropW" value="520" min="1" aria-label="裁剪宽度"></label>
+                <label class="ie-crop-wh__field"><span>H</span><input type="number" id="ieCropH" value="292" min="1" aria-label="裁剪高度"></label>
+              </div>
+              <label class="ie-crop-lock"><input type="checkbox" id="ieCropLock" checked><span class="ie-crop-lock__box"></span><span>锁定当前比例</span></label>
+            </div>
+            <div class="ie-crop-card ie-crop-card--tools">
+              <div class="ie-crop-rotate">
+                <button type="button" data-rot="left">↶ 左旋</button>
+                <button type="button" data-rot="right">↷ 右旋</button>
+                <button type="button" data-rot="hflip">⇋ 水平翻转</button>
+                <button type="button" data-rot="vflip">⇅ 垂直翻转</button>
+              </div>
+            </div>
+            <div class="ie-panel-actions">
+              <button class="ie-action-reset" type="button" id="ieCropReset">重置</button>
+              <button class="ie-action-apply" type="button" id="ieCropApply">
+                <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8.5L6.3 11.5L13 4.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                应用裁剪
+              </button>
+              <button class="ie-action-export" type="button" data-export>导出</button>
+            </div>
+          </div>
+
+          <!-- 旋转翻转设置 -->
+          <div class="ie-panel-settings" data-panel="rotate">
+            <div class="ie-rotate-card">
+              <span class="ie-rotate-card__label">旋转角度</span>
+              <label class="ie-rotate-angle">
+                <input type="number" id="ieRotateAngle" min="0" max="360" step="1" value="0" aria-label="旋转角度">
+                <span class="ie-rotate-angle__unit">°</span>
+              </label>
+              <input class="ie-rotate-slider" type="range" id="ieRotateSlider" min="0" max="360" step="1" value="0" aria-label="旋转角度滑条">
+              <div class="ie-rotate-ticks" id="ieRotateTicks" role="group" aria-label="快捷角度">
+                <button class="is-active" type="button" data-angle="0">0°</button>
+                <button type="button" data-angle="90">90°</button>
+                <button type="button" data-angle="180">180°</button>
+                <button type="button" data-angle="270">270°</button>
+              </div>
+              <div class="ie-rotate-quick">
+                <button type="button" data-rot="left">↶ 左旋 90°</button>
+                <button type="button" data-rot="right">↷ 右旋 90°</button>
+              </div>
+            </div>
+            <div class="ie-rotate-card">
+              <span class="ie-rotate-card__label">镜像翻转</span>
+              <div class="ie-rotate-flips">
+                <button type="button" data-flip="h">⇋ 水平翻转</button>
+                <button type="button" data-flip="v">⇅ 垂直翻转</button>
+              </div>
+            </div>
+            <div class="ie-panel-actions">
+              <button class="ie-action-reset" type="button" id="ieRotateReset">重置</button>
+              <button class="ie-action-apply" type="button" id="ieRotateApply">应用旋转</button>
+              <button class="ie-action-export" type="button" data-export>导出</button>
+            </div>
+          </div>
+
+          <!-- 压缩设置 -->
+          <div class="ie-panel-settings" data-panel="compress">
+            <div class="ie-compress-card">
+              <div class="ie-compress-row">
+                <span class="ie-compress-card__label">图片质量</span>
+                <span class="ie-compress-quality" id="ieQualityValue">75%</span>
+              </div>
+              <input class="ie-compress-slider" type="range" id="ieQualitySlider" min="10" max="100" step="1" value="75" aria-label="图片质量">
+              <div class="ie-compress-ticks"><span>更小</span><span>更清晰</span></div>
+            </div>
+            <div class="ie-compress-card">
+              <span class="ie-compress-card__label">输出尺寸</span>
+              <div class="ie-compress-wh">
+                <label class="ie-compress-wh__field"><input type="number" id="ieCompressW" value="1920" min="1" aria-label="输出宽度"><span>px</span></label>
+                <label class="ie-compress-wh__field"><input type="number" id="ieCompressH" value="1080" min="1" aria-label="输出高度"><span>px</span></label>
+              </div>
+              <div class="ie-compress-stats">
+                <span id="ieOriginalSize">原始 2.4 MB</span>
+                <span class="is-after" id="ieEstimatedSize">≈ 0.9 MB</span>
+              </div>
+            </div>
+            <div class="ie-panel-actions">
+              <button class="ie-action-reset" type="button" id="ieCompressReset">重置</button>
+              <button class="ie-action-apply" type="button" id="ieCompressApply">开始压缩</button>
+              <button class="ie-action-export" type="button" data-export>导出</button>
+            </div>
+          </div>
+
+          <!-- 格式转换设置 -->
+          <div class="ie-panel-settings" data-panel="format">
+            <div class="ie-format-card">
+              <span class="ie-format-card__label">目标格式</span>
+              <div class="ie-format-chips" id="ieFormatChips" role="group" aria-label="目标格式">
+                <button class="ie-format-chip" type="button" data-format="JPG">JPG</button>
+                <button class="ie-format-chip" type="button" data-format="PNG">PNG</button>
+                <button class="ie-format-chip is-active" type="button" data-format="WebP">WebP</button>
+              </div>
+            </div>
+            <div class="ie-format-card ie-format-source">
+              <span class="ie-format-original" id="ieFormatOriginal">原始：JPG</span>
+              <span class="ie-format-result" id="ieFormatResult">转换后：WebP</span>
+            </div>
+            <div class="ie-panel-actions">
+              <button class="ie-action-reset" type="button" id="ieFormatReset">重置</button>
+              <button class="ie-action-apply" type="button" id="ieFormatApply">开始转换</button>
+              <button class="ie-action-export" type="button" data-export>导出</button>
+            </div>
+          </div>
+
+          <!-- 抠图设置 -->
+          <div class="ie-panel-settings" data-panel="cutout">
+            <div class="ie-cutout-card">
+              <span class="ie-cutout-card__label">画笔工具</span>
+              <div class="ie-cutout-tools" role="group" aria-label="抠图画笔工具">
+                <button class="ie-cutout-tool is-active" type="button" data-brush="restore">✎ 画笔</button>
+                <button class="ie-cutout-tool" type="button" data-brush="erase">◐ 橡皮</button>
+              </div>
+              <div class="ie-cutout-brush-head">
+                <span>画笔大小</span>
+                <span class="ie-cutout-brush-val" id="ieCutoutBrushVal">14 px</span>
+              </div>
+              <input class="ie-cutout-range" type="range" id="ieCutoutBrushSize" min="2" max="60" value="14" aria-label="画笔大小">
+            </div>
+            <div class="ie-panel-actions">
+              <button class="ie-action-reset" type="button" id="ieCutoutReset">重置</button>
+              <button class="ie-action-apply" type="button" id="ieCutoutApply">开始抠图</button>
+              <button class="ie-action-export" type="button" data-export>导出</button>
+            </div>
+          </div>
         </aside>
+
       </section>
 
       <!-- 说明条 -->

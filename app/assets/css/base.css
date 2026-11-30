@@ -66,11 +66,11 @@ img{display:block;max-width:100%;}
 }
 .nav__icon{
   width:18px;height:18px;flex:0 0 18px;
-  background-color:currentColor;
-  -webkit-mask-repeat:no-repeat;mask-repeat:no-repeat;
-  -webkit-mask-position:center;mask-position:center;
-  -webkit-mask-size:contain;mask-size:contain;
-  transition:background-color .2s ease;
+  display:flex;align-items:center;justify-content:center;
+}
+.nav__icon svg{
+  width:18px;height:18px;display:block;
+  /* 内联 SVG 用 currentColor，自动继承菜单项 color，激活时与文字同为荧光绿 */
 }
 .nav__label{font-size:14px;font-weight:400;}
 .nav__item.is-active .nav__label{font-weight:500;}
