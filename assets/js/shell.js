@@ -7,6 +7,17 @@
   'use strict';
 
   var ICON = 'assets/icons/';
+  // 侧栏图标内联 SVG：统一用 currentColor，激活时自动继承菜单文字的荧光绿，零色差
+  var NAV_SVG = {
+    'i-bookmark.svg': '<svg viewBox="0 0 18 18" fill="none"><path d="M4.4 2.4h9.2a1 1 0 0 1 1 1v12.2L9 12.1l-5.6 3.5V3.4a1 1 0 0 1 1-1Z" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/></svg>',
+    'i-resource.svg': '<svg viewBox="0 0 18 18" fill="none"><path d="M2.6 5.4 9 2.2l6.4 3.2L9 8.6 2.6 5.4Z" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round"/><path d="M2.6 9 9 12.2 15.4 9" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M2.6 12.4 9 15.6l6.4-3.2" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+    'i-kb.svg': '<svg viewBox="0 0 18 18"><path fill="currentColor" transform="matrix(1 0 0 1 3 2.625)" d="M3.75 -0.675Q4.8022 -0.675 5.6605 -0.3746Q5.8463 -0.3096 6 -0.2409Q6.1537 -0.3096 6.3395 -0.3746Q7.1978 -0.675 8.25 -0.675Q9.7508 -0.675 11.1542 -0.274Q11.8708 -0.0693 12.3019 0.1463Q12.4748 0.2305 12.5742 0.3951Q12.677 0.5577 12.675 0.75L12.675 12Q12.6751 12.0786 12.6569 12.1551Q12.6389 12.2316 12.6037 12.3019Q12.4845 12.5586 12.2135 12.6404Q11.9476 12.7376 11.6981 12.6037Q11.3792 12.4443 10.7833 12.274Q9.5617 11.925 8.25 11.925Q7.4272 11.925 6.7855 12.1496Q6.4983 12.2501 6.3871 12.328Q6.2137 12.453 6 12.45Q5.7863 12.453 5.6129 12.328Q5.5017 12.2501 5.2145 12.1496Q4.5728 11.925 3.75 11.925Q2.4383 11.925 1.2167 12.274Q0.6208 12.4443 0.3019 12.6037Q0.2316 12.6389 0.1551 12.6569Q0.0786 12.6751 0 12.675Q-0.283 12.6831 -0.4773 12.4773Q-0.6831 12.283 -0.675 12L-0.675 0.75Q-0.677 0.5577 -0.5742 0.3951Q-0.4748 0.2305 -0.3019 0.1463Q0.1292 -0.0693 0.8458 -0.274Q2.2492 -0.675 3.75 -0.675ZM3.75 0.675Q2.4383 0.675 1.2167 1.024Q0.9089 1.112 0.675 1.197L0.675 11.0262Q0.7583 11.001 0.8458 10.976Q2.2492 10.575 3.75 10.575Q4.8022 10.575 5.6605 10.8754Q5.8463 10.9404 6 11.0091Q6.1537 10.9404 6.3395 10.8754Q7.1978 10.575 8.25 10.575Q9.7508 10.575 11.1542 10.976Q11.2417 11.001 11.325 11.0262L11.325 1.197Q11.0911 1.112 10.7833 1.024Q9.5617 0.675 8.25 0.675Q7.4272 0.675 6.7855 0.8996Q6.4983 1.0001 6.3871 1.078Q6.2137 1.203 6 1.2Q5.7863 1.203 5.6129 1.078Q5.5017 1.0001 5.2145 0.8996Q4.5728 0.675 3.75 0.675Z"/><rect fill="currentColor" transform="matrix(1 0 0 1 9 3.15)" x="-0.675" width="1.35" height="11.25"/></svg>',
+    'i-image.svg': '<svg viewBox="0 0 19 19" fill="none"><rect x="2.4" y="3.2" width="14.3" height="12.7" rx="1.6" stroke="currentColor" stroke-width="1.4"/><circle cx="6.5" cy="7.1" r="1.5" stroke="currentColor" stroke-width="1.4"/><path d="M3.2 13L8 9.5L12 12L15 10V14.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+    'i-toolbox.svg': '<svg viewBox="0 0 18 18" fill="none"><rect x="1.6" y="3.4" width="14.8" height="11.2" rx="1.6" stroke="currentColor" stroke-width="1.3"/><path d="M6.4 3.4V2.2a1 1 0 0 1 1-1h3.2a1 1 0 0 1 1 1v1.2" stroke="currentColor" stroke-width="1.3"/><path d="M1.6 7.4h14.8" stroke="currentColor" stroke-width="1.3"/><path d="M7.4 7.4v1.8h3.2V7.4" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/></svg>',
+    'i-works.svg': '<svg viewBox="0 0 18 18"><rect fill="none" stroke="currentColor" stroke-width="1.35" transform="matrix(1 0 0 1 2.25 2.25)" width="5.625" height="5.625"/><rect fill="none" stroke="currentColor" stroke-width="1.35" transform="matrix(1 0 0 1 10.125 2.25)" width="5.625" height="5.625"/><rect fill="none" stroke="currentColor" stroke-width="1.35" transform="matrix(1 0 0 1 2.25 10.125)" width="5.625" height="5.625"/><rect fill="none" stroke="currentColor" stroke-width="1.35" transform="matrix(1 0 0 1 10.125 10.125)" width="5.625" height="5.625"/></svg>',
+    'i-about.svg': '<svg viewBox="0 0 18 18"><circle fill="none" stroke="currentColor" stroke-width="1.35" transform="matrix(1 0 0 1 6.375 3.375)" cx="2.625" cy="2.625" r="2.625"/><path fill="currentColor" transform="matrix(1 0 0 1 3.375 10.5)" d="M-0.675 4.5Q-0.675 2.1843 1.2473 0.7028Q3.0353 -0.675 5.625 -0.675Q8.2147 -0.675 10.0027 0.7028Q11.925 2.1843 11.925 4.5Q11.9331 4.783 11.7273 4.9773Q11.533 5.1831 11.25 5.175Q10.967 5.1831 10.7727 4.9773Q10.5669 4.783 10.575 4.5Q10.575 2.8483 9.1786 1.7722Q7.7549 0.675 5.625 0.675Q3.4951 0.675 2.0714 1.7722Q0.675 2.8483 0.675 4.5Q0.6831 4.783 0.4773 4.9773Q0.283 5.1831 0 5.175Q-0.283 5.1831 -0.4773 4.9773Q-0.6831 4.783 -0.675 4.5Z"/></svg>',
+    'i-contact.svg': '<svg viewBox="0 0 18 18"><rect fill="none" stroke="currentColor" stroke-width="1.35" transform="matrix(1 0 0 1 2.25 3.75)" width="13.5" height="10.5" rx="1.125" ry="1.125"/><path fill="currentColor" transform="matrix(1 0 0 1 2.625 4.875)" d="M0.41 -0.5362L6.375 4.0253L12.34 -0.5362L13.16 0.5362L6.785 5.4112Q6.6048 5.5539 6.375 5.55Q6.1452 5.5539 5.965 5.4112L-0.41 0.5362L0.41 -0.5362Z"/></svg>'
+  };
   var MENU = [
     { key: 'bookmarks',  label: '网站收藏', icon: 'i-bookmark.svg', href: 'bookmarks.html' },
     { key: 'kb',      label: '知识库',   icon: 'i-kb.svg',      href: 'knowledge.html',
@@ -15,6 +26,7 @@
         { label: '原创', href: 'original.html#yuanchuang' }
       ] },
     { key: 'images',  label: '图片收藏', icon: 'i-image.svg',   href: 'images.html' },
+    { key: 'resources', label: '资源库', icon: 'i-resource.svg', href: 'resources.html' },
     { key: 'toolbox',    label: '工具箱',   icon: 'i-toolbox.svg',  href: 'toolbox.html' },
     { key: 'works',   label: '作品集',   icon: 'i-works.svg',   href: 'works.html' },
     { key: 'about',   label: '关于我',   icon: 'i-about.svg',   href: 'about.html' },
@@ -27,6 +39,7 @@
     'work-detail': { active: 'works', crumb: '作品集' },
     kb:          { active: 'kb',      crumb: '知识库' },
     'kb-detail': { active: 'kb',      crumb: '知识库' },
+    resources:   { active: 'resources', crumb: '资源库' },
     original:      { active: 'kb',    crumb: '原创' },
     'original-ui': { active: 'kb',    crumb: '原创' },
     'original-side': { active: 'kb',  crumb: '原创' },
@@ -55,7 +68,7 @@
       var item = '<a class="nav__item' + (on ? ' is-active' : '') + (hasChildren ? ' nav__item--group' : '') + '" href="' + m.href + '"' +
         (on ? ' aria-current="page"' : '') + (hasChildren ? ' tabindex="-1"' : '') + '>' +
         (on ? '<span class="nav__indicator"></span>' : '') +
-        '<span class="nav__icon" style="-webkit-mask-image:url(' + ICON + m.icon + ');mask-image:url(' + ICON + m.icon + ');"></span>' +
+        '<span class="nav__icon">' + (NAV_SVG[m.icon] || '') + '</span>' +
         '<span class="nav__label">' + m.label + '</span>' +
         '</a>';
       if (m.children && m.children.length) {
@@ -172,7 +185,17 @@
     else if (mq.addListener) mq.addListener(onMq);
   }
 
-  function buildTopbar(crumb) {
+  function buildTopbar(crumb, page) {
+    // 资源库 / 图片编辑页顶栏按设计稿收敛：仅面包屑 + 合作咨询
+    if (page === 'resources' || page === 'image-editor') {
+      var label = page === 'resources' ? '资源库' : crumb;
+      return el(
+        '<header class="topbar topbar--resources">' +
+          '<div class="crumb"><span class="crumb__cur">' + label + '</span></div>' +
+          '<a class="topbar__consult" href="contact.html">合作咨询</a>' +
+        '</header>'
+      );
+    }
     return el(
       '<header class="topbar">' +
         '<div class="crumb"><span class="crumb__a">工作台</span>' +
@@ -204,7 +227,7 @@
     initMobileNav(sidebar);
 
     var main = document.querySelector('.main');
-    if (main) main.insertBefore(buildTopbar(conf.crumb), main.firstChild);
+    if (main) main.insertBefore(buildTopbar(conf.crumb, page), main.firstChild);
 
     // 让合约/筛选类交互统一可用
     if (window.LamboUI && typeof window.LamboUI.init === 'function') {

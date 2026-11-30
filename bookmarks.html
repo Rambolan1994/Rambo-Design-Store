@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>网站收藏 · 兰博设计摊</title>
+<title>兰博设计摊</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;900&family=JetBrains+Mono:wght@400;500&family=Noto+Sans+SC:wght@400;500;600;700;900&display=swap" rel="stylesheet">
@@ -23,10 +23,16 @@
           <h1 class="h-page-title">网站收藏</h1>
           <p class="page-head__desc">日常高频使用的设计、开发与效率工具站点，按分类整理，随用随取。</p>
         </div>
-        <div class="stat-group">
-          <div class="stat"><span class="stat__num" id="bmSiteCount">62</span><span class="stat__label">收藏站点</span></div>
-          <div class="stat"><span class="stat__num" id="bmCatCount">19</span><span class="stat__label">网站分类</span></div>
-          <div class="stat"><span class="stat__num">2026</span><span class="stat__label">最近更新</span></div>
+        <div class="bm-actions">
+          <div class="stat-group">
+            <div class="stat"><span class="stat__num" id="bmSiteCount">62</span><span class="stat__label">收藏站点</span></div>
+            <div class="stat"><span class="stat__num" id="bmCatCount">19</span><span class="stat__label">网站分类</span></div>
+            <div class="stat"><span class="stat__num">2026</span><span class="stat__label">最近更新</span></div>
+          </div>
+          <button class="bm-add" id="openAddSite" type="button">
+            <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M8 3.2v9.6M3.2 8h9.6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+            添加网站
+          </button>
         </div>
       </section>
 
@@ -165,6 +171,15 @@
           </div>
           <span class="site-card__desc">在线 3D 场景与架构图设计工具</span>
           <div class="site-card__tags"><span class="site-card__tag">3D 设计</span><span class="site-card__tag">在线</span></div>
+        </a>
+        <a class="site-card" href="https://modao.cc/" target="_blank" rel="noopener" data-cat="设计软件">
+          <div class="site-card__head">
+            <span class="site-card__logo"><img src="assets/icons/sites/real/modao.png" alt="墨刀"></span>
+            <span class="site-card__id"><span class="site-card__name">墨刀</span><span class="site-card__url">modao.cc</span></span>
+            <span class="site-card__cat">设计软件</span>
+          </div>
+          <span class="site-card__desc">在线原型设计与团队协作工具</span>
+          <div class="site-card__tags"><span class="site-card__tag">原型设计</span><span class="site-card__tag">在线</span></div>
         </a>
         <a class="site-card" href="https://www.iconfont.cn" target="_blank" rel="noopener" data-cat="图标">
           <div class="site-card__head">
@@ -499,13 +514,13 @@
           <span class="site-card__desc">CocoLoop 是当贝推出的一个 OpenClaw 类 AI Agent 技能商店，提供技能获取、安全审核与集成服务</span>
           <div class="site-card__tags"><span class="site-card__tag">AI</span><span class="site-card__tag">智能</span></div>
         </a>
-        <a class="site-card" href="https://www.xingliu.art/" target="_blank" rel="noopener" data-cat="AI 工具">
+        <a class="site-card" href="https://www.lovart.art/?xingliuMigration=1&amp;utm_source=xingliu" target="_blank" rel="noopener" data-cat="AI 工具">
           <div class="site-card__head">
-            <span class="site-card__logo"><img src="assets/icons/sites/real/xingliu.png" alt="星流"></span>
-            <span class="site-card__id"><span class="site-card__name">星流</span><span class="site-card__url">xingliu.art</span></span>
+            <span class="site-card__logo"><img src="assets/icons/sites/real/lovart.png" alt="Lovart"></span>
+            <span class="site-card__id"><span class="site-card__name">Lovart</span><span class="site-card__url">lovart.art</span></span>
             <span class="site-card__cat">AI 工具</span>
           </div>
-          <span class="site-card__desc">AI 图像生成工具</span>
+          <span class="site-card__desc">AI 图像生成工具（原星流）</span>
           <div class="site-card__tags"><span class="site-card__tag">AI</span><span class="site-card__tag">智能</span></div>
         </a>
         <a class="site-card" href="https://www.aixc4d.com/?category=software&amp;subcategory=ai-skills&amp;sort=recommended#asset-catalog" target="_blank" rel="noopener" data-cat="AI 工具">
@@ -665,6 +680,97 @@
 
     </div>
   </main>
+
+  <!-- 添加网站弹窗 -->
+  <div class="as-modal" id="asModal" hidden aria-hidden="true">
+    <div class="as-modal__overlay" data-close></div>
+    <div class="as-modal__card" role="dialog" aria-modal="true" aria-labelledby="asTitle">
+      <div class="as-modal__head">
+        <h2 class="as-modal__title" id="asTitle">添加网站</h2>
+        <button class="as-modal__close" type="button" data-close aria-label="关闭">
+          <svg viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M3.5 3.5l7 7M10.5 3.5l-7 7" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg>
+        </button>
+      </div>
+      <p class="as-modal__desc" id="asDesc">填写网站信息，把它添加到你的收藏列表中。</p>
+      <div class="as-modal__line"></div>
+
+      <form class="as-form" id="asForm" novalidate>
+        <!-- 网站 Logo -->
+        <div class="as-field">
+          <span class="as-field__label">网站 Logo</span>
+          <div class="as-upload">
+            <button class="as-upload__preview" type="button" id="asUploadPreview" aria-label="上传网站 Logo" title="上传 Logo">
+              <span class="as-upload__placeholder" id="asUploadPlaceholder">
+                <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+              </span>
+              <img id="asUploadImage" alt="Logo 预览" hidden>
+            </button>
+            <div class="as-upload__info">
+              <div class="as-upload__actions">
+                <button class="as-upload__pick" type="button" id="asUploadPick">上传 Logo</button>
+                <button class="as-upload__clear" type="button" id="asUploadClear" hidden>移除</button>
+              </div>
+              <span class="as-upload__hint">建议 1:1 方图，不超过 2MB</span>
+            </div>
+            <input type="file" id="asLogoInput" accept="image/*" hidden>
+          </div>
+        </div>
+
+        <!-- 网站名称 -->
+        <label class="as-field">
+          <span class="as-field__label">网站名称</span>
+          <input class="as-field__input" name="name" type="text" placeholder="例如：Figma" autocomplete="off">
+        </label>
+
+        <!-- 网站地址 -->
+        <label class="as-field">
+          <span class="as-field__label">网站地址</span>
+          <input class="as-field__input" name="url" type="text" placeholder="https://example.com" autocomplete="off">
+        </label>
+
+        <!-- 所属分类 -->
+        <div class="as-field">
+          <span class="as-field__label">所属分类</span>
+          <div class="as-select" id="asSelect">
+            <button class="as-select__trigger" type="button" id="asSelectTrigger" aria-haspopup="listbox" aria-expanded="false">
+              <span class="as-select__value" id="asSelectValue">设计灵感</span>
+              <svg class="as-select__arrow" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M3.5 5.25L7 8.75L10.5 5.25" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </button>
+            <div class="as-select__menu" id="asSelectMenu" role="listbox" hidden></div>
+          </div>
+        </div>
+
+        <!-- 网站标签 -->
+        <div class="as-field">
+          <span class="as-field__label">网站标签</span>
+          <div class="as-tagbox" id="asTagBox">
+            <span class="as-chip-input" id="asChips"></span>
+            <input class="as-tagbox__input" id="asTagInput" type="text" placeholder="输入新标签，回车添加" autocomplete="off">
+          </div>
+          <div class="as-history" id="asHistory">
+            <span class="as-history__label">历史标签</span>
+            <span class="as-history__list" id="asHistoryList"></span>
+          </div>
+        </div>
+
+        <!-- 网站描述 -->
+        <label class="as-field">
+          <span class="as-field__label">网站描述</span>
+          <textarea class="as-field__input as-field__textarea" name="desc" rows="3" placeholder="简单描述这个网站的用途…"></textarea>
+        </label>
+
+        <div class="as-modal__line"></div>
+        <div class="as-modal__foot">
+          <span class="as-error" id="asError" role="alert"></span>
+          <button class="as-btn as-btn--ghost" type="button" data-close>取消</button>
+          <button class="as-btn as-btn--primary" type="submit">
+            <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M8 3.2v9.6M3.2 8h9.6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+            <span id="asSubmitLabel">添加网站</span>
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
 </div>
 <script src="assets/js/shell.js"></script>
 <script src="assets/js/interactions.js"></script>
