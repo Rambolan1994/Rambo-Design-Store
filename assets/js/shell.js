@@ -102,6 +102,7 @@
     'image-editor': { active: 'toolbox', crumb: '工具箱 / 图片编辑' },
     images:      { active: 'images',    crumb: '图片收藏' },
     bookmarks:   { active: 'bookmarks', crumb: '网站收藏' },
+    search:      { active: '',         crumb: '搜索结果' },
     about:       { active: 'about',   crumb: '关于我' },
     contact:     { active: 'contact', crumb: '联系我' }
   };
@@ -267,9 +268,9 @@
           '<span class="crumb__cur">' + crumb + '</span></div>' +
         '<div class="topbar__right">' +
           themeToggleHtml() +
-          '<label class="search">' +
+          '<label class="search" id="topSearch">' +
             '<span class="search__icon"><img src="' + ICON + 'i-search.svg" alt="" aria-hidden="true"></span>' +
-            '<input type="search" placeholder="搜索作品、笔记、工具..." aria-label="搜索">' +
+            '<input type="search" id="topSearchInput" placeholder="搜索作品、笔记、工具..." aria-label="搜索">' +
           '</label>' +
           '<button class="icon-btn" type="button" aria-label="通知">' +
             '<img src="' + ICON + 'i-bell.svg" alt="" aria-hidden="true"></button>' +
@@ -277,6 +278,29 @@
         '</div>' +
       '</header>'
     );
+  }
+
+  // 顶栏搜索框：回车 / 图标点击 → 触发搜索
+  // 搜索页内派发自定义事件交由 search-page.js 处理；其他页跳转到搜索结果页
+  function bindTopSearch(page) {
+    var input = document.getElementById('topSearchInput');
+    if (!input) return;
+    function submit() {
+      var q = (input.value || '').trim();
+      if (page === 'search') {
+        document.dispatchEvent(new CustomEvent('lambo:search', { detail: { query: q } }));
+        return;
+      }
+      window.location.href = 'search.html' + (q ? '?q=' + encodeURIComponent(q) : '');
+    }
+    input.addEventListener('keydown', function (e) {
+      if (e.key === 'Enter') { e.preventDefault(); submit(); }
+    });
+    var icon = input.parentNode.querySelector('.search__icon');
+    if (icon) {
+      icon.style.cursor = 'pointer';
+      icon.addEventListener('click', submit);
+    }
   }
 
   function init() {
@@ -306,6 +330,9 @@
     // 主题切换按钮：绑定点击并同步当前状态到图标标题
     bindThemeToggle();
     applyTheme(readTheme());
+
+    // 顶栏搜索框联动
+    bindTopSearch(page);
 
     // 让合约/筛选类交互统一可用
     if (window.LamboUI && typeof window.LamboUI.init === 'function') {

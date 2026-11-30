@@ -4,7 +4,7 @@
    - [data-theme="dark"] 为「夜间模式」，沿用 Ardot 设计稿
      fileId=746527880846293 的暗夜极客中性色，品牌主色已统一改为蓝
    - 仅颜色类令牌随主题切换；圆角/尺寸/字体保持不变
-   - 品牌主色全局统一为 #4E6CFF：--brand / --brand-rgb 为唯一真源，
+   - 品牌主色全局统一为 #647EFF：--brand / --brand-rgb 为唯一真源，
      日间与夜间共用同一色值，改色只需修改这一处
    - 业务组件里"固定语义色"（分类彩、缩略图渐变、取色器、
      灯箱、画布黑底）不随主题变化
@@ -16,7 +16,7 @@
   --bg-panel:      #FFFFFF;  /* 元信息表 / 数据条 */
   --bg-panel-2:    #F7F8FA;  /* 令牌示例卡 */
   --bg-card:       #FFFFFF;  /* 卡片 / Banner / CTA */
-  --bg-active:     #E9EDFF;  /* 当前页菜单 / 激活筛选项（#4E6CFF 淡底） */
+  --bg-active:     #ECEFFF;  /* 当前页菜单 / 激活筛选项（#647EFF 淡底） */
   --bg-chip:       #F1F4F8;  /* 分类/技能 chip 底（中性微蓝灰） */
 
   /* —— 分类彩（浅底加深，保证可读） —— */
@@ -30,8 +30,8 @@
   --line:          #E1E5EB;  /* 主描边 */
 
   /* —— 品牌主色（唯一真源）：改色只需改 --brand 与 --brand-rgb —— */
-  --brand:         #4E6CFF;
-  --brand-rgb:     78,108,255;
+  --brand:         #647EFF;
+  --brand-rgb:     100,126,255;
 
   /* 组件一律引用下列别名，不直接写 --brand / 硬编码色值 */
   --signal:        var(--brand);      /* 按钮 / 选中态 / 强调元素 */
@@ -54,7 +54,7 @@
   --surface-1:       #FFFFFF;  /* 常规卡片底 */
   --surface-2:       #F6F8FA;  /* 输入 / 控件底 */
   --surface-3:       #FFFFFF;  /* 浮层 / 菜单底 */
-  --surface-raised:  #EDF0FF;  /* 激活 / 凸起底（品牌蓝淡底） */
+  --surface-raised:  #F0F2FF;  /* 激活 / 凸起底（品牌蓝淡底） */
   --stroke-soft:     #E3E7ED;  /* 弱描边 */
   --stroke-strong:   #C6CDD8;  /* 强描边 / hover 边框 */
   --ink-hi:          #15181D;  /* 高对比文字 */
@@ -65,7 +65,7 @@
   --ink-5:           #9BA3AF;
   --ink-on-signal:   #FFFFFF;  /* 主色底上的文字（品牌蓝底白字） */
   --wash-hover:      rgba(15,23,42,.05); /* 半透明 hover 底 */
-  --wash-accent:     #EDF0FF;  /* 品牌蓝语义淡底 */
+  --wash-accent:     #F0F2FF;  /* 品牌蓝语义淡底 */
   --shadow-strong:   rgba(15,23,42,.14); /* 浮层投影 */
 
   /* —— 圆角 —— */
@@ -99,7 +99,7 @@
   --bg-panel:      #101012;
   --bg-panel-2:    #0F0F11;
   --bg-card:       #141416;
-  --bg-active:     #151B35;  /* #4E6CFF 微光激活底 */
+  --bg-active:     #191E34;  /* #647EFF 微光激活底 */
   --bg-chip:       #17191D;  /* 中性微蓝灰 */
   --cat-cyan:      #4FD1C5;
   --cat-orange:    #F6AD55;
@@ -107,7 +107,7 @@
   --cat-blue:      #63B3ED;
   --cat-red:       #F87171;
   --line:          #27272A;
-  /* 品牌主色继承 :root 的 --brand (#4E6CFF)，日/夜同色 */
+  /* 品牌主色继承 :root 的 --brand (#647EFF)，日/夜同色 */
   --text-hi:       #FAFAFA;
   --text-1:        #F4F4F5;
   --text-2:        #D4D4D8;
@@ -121,7 +121,7 @@
   --surface-1:       #141416;
   --surface-2:       #121214;
   --surface-3:       #202024;
-  --surface-raised:  #151B35;
+  --surface-raised:  #191E34;
   --stroke-soft:     #27272A;
   --stroke-strong:   #3A3A40;
   --ink-hi:          #FAFAFA;
@@ -132,7 +132,7 @@
   --ink-5:           #52525B;
   --ink-on-signal:   #FFFFFF;  /* 品牌蓝底白字（与日间一致） */
   --wash-hover:      rgba(255,255,255,.035);
-  --wash-accent:     #151B35;  /* 品牌蓝语义淡底 */
+  --wash-accent:     #191E34;  /* 品牌蓝语义淡底 */
   --shadow-strong:   rgba(0,0,0,.5);
 }
 

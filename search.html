@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>搜索结果 - 兰博设计摊</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;900&family=JetBrains+Mono:wght@400;500&family=Noto+Sans+SC:wght@400;500;600;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/tokens.css">
+<link rel="stylesheet" href="assets/css/base.css">
+<link rel="stylesheet" href="assets/css/pages.css">
+</head>
+<body class="search-page" data-page="search">
+<div class="app">
+  <main class="main">
+    <div class="content">
+
+      <!-- 搜索头部 -->
+      <section class="sr-head" aria-labelledby="sr-title">
+        <span class="kicker">SEARCH RESULTS / 全站搜索</span>
+        <h1 class="h-page-title" id="sr-title">搜索结果</h1>
+        <p class="sr-summary" id="srSummary" aria-live="polite">
+          <span class="sr-summary__text">输入关键词，搜索全站作品、笔记、工具与资源。</span>
+        </p>
+      </section>
+
+      <!-- 主搜索框 -->
+      <form class="sr-searchbar" id="srForm" role="search" autocomplete="off">
+        <span class="sr-searchbar__icon" aria-hidden="true">
+          <svg viewBox="0 0 20 20" fill="none"><circle cx="8.5" cy="8.5" r="5.5" stroke="currentColor" stroke-width="1.6"/><path d="M12.5 12.5L16.5 16.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+        </span>
+        <input class="sr-searchbar__input" id="srInput" type="search" name="q" placeholder="搜索作品、笔记、工具、网站..." aria-label="搜索关键词" enterkeyhint="search">
+        <button class="sr-searchbar__clear" id="srClear" type="button" aria-label="清除关键词" title="清除" hidden>
+          <svg viewBox="0 0 18 18" fill="none"><circle cx="9" cy="9" r="7" fill="currentColor" opacity=".18"/><path d="M6.5 6.5L11.5 11.5M11.5 6.5L6.5 11.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>
+        </button>
+        <button class="sr-searchbar__btn" type="submit">搜索</button>
+      </form>
+
+      <!-- 分类筛选（由脚本按实际结果动态补齐） -->
+      <div class="sr-filters" id="srFilters" role="group" aria-label="搜索结果分类筛选"></div>
+
+      <!-- 统计排序行 -->
+      <div class="sr-statrow" id="srStatrow" hidden>
+        <span class="sr-statrow__text" id="srStat">共 0 条结果 · 按相关度排序</span>
+        <label class="sr-sort">
+          <select id="srSort" aria-label="排序方式">
+            <option value="relevance">最相关</option>
+            <option value="newest">最新</option>
+          </select>
+          <svg viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M3 4.5L6 7.5L9 4.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </label>
+      </div>
+
+      <!-- 加载态 -->
+      <div class="sr-state" id="srLoading" hidden aria-live="polite">
+        <span class="sr-spinner" aria-hidden="true"></span>
+        <p class="sr-state__title">正在搜索…</p>
+        <p class="sr-state__desc">正在全站匹配相关内容</p>
+      </div>
+
+      <!-- 错误态 -->
+      <div class="sr-state" id="srError" hidden role="alert">
+        <span class="sr-state__icon" aria-hidden="true">
+          <svg viewBox="0 0 64 64" fill="none"><circle cx="32" cy="32" r="22" stroke="currentColor" stroke-width="2.4"/><path d="M32 21V33" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"/><circle cx="32" cy="41" r="1.8" fill="currentColor"/></svg>
+        </span>
+        <p class="sr-state__title">搜索暂时不可用</p>
+        <p class="sr-state__desc" id="srErrorDesc">数据加载失败，请稍后重试。</p>
+        <button class="sr-primary-btn" id="srRetry" type="button">重试</button>
+      </div>
+
+      <!-- 结果列表 -->
+      <div class="sr-results" id="srResults" role="list"></div>
+
+      <!-- 加载更多 -->
+      <button class="sr-more" id="srMore" type="button" hidden>加载更多结果</button>
+
+      <!-- 空状态 / 无结果 -->
+      <div class="sr-empty" id="srEmpty" hidden>
+        <span class="sr-empty__art" aria-hidden="true">
+          <svg viewBox="0 0 160 160" fill="none">
+            <circle cx="74" cy="74" r="44" stroke="currentColor" stroke-width="3" opacity=".9"/>
+            <circle cx="74" cy="74" r="44" fill="currentColor" opacity=".04"/>
+            <path d="M105 105L134 134" stroke="currentColor" stroke-width="5" stroke-linecap="round"/>
+            <path d="M58 66L90 82M90 66L58 82" stroke="currentColor" stroke-width="3" stroke-linecap="round" opacity=".55"/>
+          </svg>
+        </span>
+        <h2 class="sr-empty__title" id="srEmptyTitle">没有找到相关结果</h2>
+        <p class="sr-empty__desc" id="srEmptyDesc">换个关键词试试，或从下方热门搜索开始探索。</p>
+        <div class="sr-suggest" id="srSuggest" aria-label="热门搜索"></div>
+        <a class="sr-primary-btn" href="bookmarks.html">返回网站收藏</a>
+      </div>
+
+    </div>
+  </main>
+</div>
+<script src="assets/js/shell.js"></script>
+<script src="assets/js/search-data.js"></script>
+<script src="assets/js/search-page.js"></script>
+</body>
+</html>
