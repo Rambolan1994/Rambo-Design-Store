@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>兰博设计摊</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;900&family=JetBrains+Mono:wght@400;500&family=Noto+Sans+SC:wght@400;500;600;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/tokens.css">
+<link rel="stylesheet" href="assets/css/base.css">
+<link rel="stylesheet" href="assets/css/pages.css">
+</head>
+<body class="article-detail" data-page="kb">
+<div class="app">
+  <main class="main">
+    <div class="content">
+
+      <a class="back-bar" href="knowledge.html#zhailu"><img src="assets/icons/i-arrow-back.svg" alt="">返回摘录</a>
+
+      <div class="article-layout">
+        <!-- 正文栏 -->
+        <article class="article-main">
+          <header class="article-head">
+            <span class="article-cat">摘录 · AI</span>
+            <h1 class="article-title">AI 做大屏风格稿，附提示词</h1>
+            <p class="article-lead">用 AI 做可视化大屏，出一张「高级效果图」不难，难的是风格能不能统一、业务能不能看懂、地图和数据准不准、前端能不能实现。把提示词拆成 6 步，比一句「生成高级科技感大屏」稳定得多。</p>
+            <div class="author-row">
+              <span class="author-avatar">A</span>
+              <div class="author-info"><span class="author-info__name">原文摘录 · 兰博整理</span><span class="author-info__meta">2026.12.03 · 小红书 · 4 min read</span></div>
+            </div>
+          </header>
+
+          <div class="article-divider"></div>
+
+          <blockquote class="article-quote">
+            <p>不要只写一句「帮我生成一个高级科技感数据大屏」——这种太泛，AI 很容易自由发挥。更稳妥的做法是把提示词拆成 6 步，把行业、目标、架构、风格、禁止项和人工检查都讲清楚。</p>
+          </blockquote>
+
+          <section class="chapter" id="ch1">
+            <h2 class="chapter__title">01 / 先写项目类型</h2>
+            <p class="chapter__p">先告诉 AI 是什么项目：智慧园区、城市运行、气象、水务、电力、医疗、文旅、工业生产……</p>
+            <p class="chapter__p">行业不同，视觉语言就不同。先定行业，再定视觉。</p>
+          </section>
+
+          <section class="chapter" id="ch2">
+            <h2 class="chapter__title">02 / 再写页面目标</h2>
+            <p class="chapter__p">不仅要说做什么页面，还要说给谁看、解决什么问题。</p>
+            <p class="chapter__p">比如：服务园区运营和值守人员，重点展示人员、车辆、设备、能耗、安防、工单状态，第一眼能判断园区是否正常运行。</p>
+          </section>
+
+          <section class="chapter" id="ch3">
+            <h2 class="chapter__title">03 / 固定信息架构</h2>
+            <p class="chapter__p">明确说明信息架构，同时写清视觉中心，避免模块乱飞：</p>
+            <ul class="chapter__list">
+              <li>顶部核心指标</li>
+              <li>中央主场景 / 地图</li>
+              <li>左右业务模块</li>
+              <li>底部趋势 / 事件</li>
+            </ul>
+          </section>
+
+          <section class="chapter" id="ch4">
+            <h2 class="chapter__title">04 / 风格词要具体</h2>
+            <p class="chapter__p">不要只写「科技感」，要写清材质、颜色、光效、复杂度：</p>
+            <ul class="chapter__list">
+              <li>深石墨蓝背景</li>
+              <li>低饱和青蓝主色</li>
+              <li>薄玻璃卡片</li>
+              <li>轻量 2.5D 图标</li>
+              <li>弱边缘高光</li>
+              <li>克制发光</li>
+            </ul>
+          </section>
+
+          <section class="chapter" id="ch5">
+            <h2 class="chapter__title">05 / 一定要写禁止项</h2>
+            <p class="chapter__p">常加的禁止项如下。这一段很能减少「AI 味」：</p>
+            <ul class="chapter__list">
+              <li>不要堆满模块</li>
+              <li>不要每个图表一种颜色</li>
+              <li>不要厚重外发光</li>
+              <li>不要夸张透视</li>
+              <li>不要无意义装饰线</li>
+              <li>不要地图变形</li>
+            </ul>
+          </section>
+
+          <section class="chapter" id="ch6">
+            <h2 class="chapter__title">06 / 最后人工检查</h2>
+            <p class="chapter__p">重点看 6 件事：</p>
+            <ul class="chapter__list">
+              <li>业务逻辑对不对</li>
+              <li>指标主次对不对</li>
+              <li>地图准不准</li>
+              <li>字号规不规范</li>
+              <li>组件统不统一</li>
+              <li>开发成本能不能接受</li>
+            </ul>
+          </section>
+
+          <section class="chapter" id="ch7">
+            <h2 class="chapter__title">07 / 我常用的一段提示词</h2>
+            <p class="chapter__p">把上面 6 步压进一段完整提示词，可以直接套用：</p>
+            <p class="chapter__p"><span class="mono">智慧园区运营可视化大屏，1920×1080，服务园区运营和值守管理。中央为园区三维场景，展示楼宇、道路、人员、车辆与告警位置；两侧展示人员、车辆、企业、能耗、设备、工单数据。深石墨蓝背景，雾青与低饱和青蓝为主色，异常用少量橙红。薄玻璃卡片、轻量2.5D图标、弱高光，真实B端项目风格。减少霓虹与复杂装饰，考虑前端可实现性。</span></p>
+            <div class="quote-card">
+              <span class="quote-card__t">「 AI 更适合做风格探索、素材生成、方案扩展；真正决定能不能落地的，还是设计师对业务、数据和规范的判断。 」</span>
+              <span class="quote-card__by">— 原文观点整理</span>
+            </div>
+            <p class="chapter__p">原文作者把这套结构压成了一张图（笔记第 6 页），收藏起来下次直接套。</p>
+          </section>
+
+          <div class="article-tags">
+            <span class="article-tags__label">标签</span>
+            <span class="chip chip--blue">AI</span>
+            <span class="chip">数据大屏</span>
+            <span class="chip chip--orange">提示词</span>
+            <span class="chip">可视化设计</span>
+            <span class="chip">B端设计</span>
+            <span class="chip">数字孪生</span>
+          </div>
+        </article>
+
+        <!-- 右侧目录 -->
+        <aside class="toc" aria-label="文章目录">
+          <span class="toc__label">目录 / CONTENTS</span>
+          <nav class="toc__list">
+            <span class="toc__link is-active" data-target="ch1">01&nbsp;&nbsp;先写项目类型</span>
+            <span class="toc__link" data-target="ch2">02&nbsp;&nbsp;再写页面目标</span>
+            <span class="toc__link" data-target="ch3">03&nbsp;&nbsp;固定信息架构</span>
+            <span class="toc__link" data-target="ch4">04&nbsp;&nbsp;风格词要具体</span>
+            <span class="toc__link" data-target="ch5">05&nbsp;&nbsp;一定要写禁止项</span>
+            <span class="toc__link" data-target="ch6">06&nbsp;&nbsp;最后人工检查</span>
+            <span class="toc__link" data-target="ch7">07&nbsp;&nbsp;常用提示词</span>
+          </nav>
+          <div class="toc__divider"></div>
+          <span class="toc__meta">文章信息</span>
+          <span class="toc__meta-v">整理 2026.12.03</span>
+          <span class="toc__meta-v">阅读时长 4 分钟</span>
+          <span class="toc__meta-v toc__meta-v--accent">分类 · AI</span>
+          <span class="toc__meta-v">来源 · 小红书</span>
+          <a class="inline-link" href="https://xhslink.cn/o/9HZHeffRXIy" target="_blank" rel="noopener">查看原文 ↗</a>
+        </aside>
+      </div>
+
+    </div>
+  </main>
+</div>
+<script src="assets/js/shell.js"></script>
+<script src="assets/js/spotlight-card.js"></script>
+<script src="assets/js/interactions.js"></script>
+</body>
+</html>
