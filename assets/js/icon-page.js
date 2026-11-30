@@ -10,16 +10,26 @@
     if (!grid || !window.ICON_DATA) return;
 
     // IconPark 官方 8 个颜色设置，四种主题各自引用不同字段
-    var DEFAULT_COLORS = {
-      lineColor: '#FFFFFF',       // 线性：描边颜色
-      fillColor: '#FFFFFF',       // 填充：填充颜色
-      twoStrokeColor: '#FFFFFF',  // 双色：描边颜色
-      twoFillColor: '#2F88FF',    // 双色：填充颜色
-      outStrokeColor: '#FFFFFF',  // 多色：外部描边
-      outFillColor: '#2F88FF',    // 多色：外部填充
-      innerStrokeColor: '#FFFFFF',// 多色：内部描边
-      innerFillColor: '#43CCF8'   // 多色：内部填充
-    };
+    // 白色通道随站点明暗主题自适应：夜间=纯白（设计稿），日间=深灰（浅底可见）
+    function themeInk() {
+      return document.documentElement.getAttribute('data-theme') === 'dark' ? '#FFFFFF' : '#22262D';
+    }
+    // 需要随主题联动的字段（描边/填充主色）；固定彩（蓝/青）不联动
+    var THEME_INK_FIELDS = ['lineColor','fillColor','twoStrokeColor','outStrokeColor','innerStrokeColor'];
+    function makeDefaults() {
+      var ink = themeInk();
+      return {
+        lineColor: ink,             // 线性：描边颜色
+        fillColor: ink,             // 填充：填充颜色
+        twoStrokeColor: ink,        // 双色：描边颜色
+        twoFillColor: '#2F88FF',    // 双色：填充颜色
+        outStrokeColor: ink,        // 多色：外部描边
+        outFillColor: '#2F88FF',    // 多色：外部填充
+        innerStrokeColor: ink,      // 多色：内部描边
+        innerFillColor: '#43CCF8'   // 多色：内部填充
+      };
+    }
+    var DEFAULT_COLORS = makeDefaults();
     var state = {
       size: 24, stroke: 2,
       colors: Object.assign({}, DEFAULT_COLORS),
@@ -539,7 +549,7 @@
     var reset = document.getElementById('icReset');
     if (reset) {
       reset.addEventListener('click', function () {
-        state = { size: 24, stroke: 2, colors: Object.assign({}, DEFAULT_COLORS), view: state.view, cat: state.cat, style: 'outline', linecap: 'round', linejoin: 'round' };
+        state = { size: 24, stroke: 2, colors: makeDefaults(), view: state.view, cat: state.cat, style: 'outline', linecap: 'round', linejoin: 'round' };
         activeColor = 'lineColor';
         closePicker();
         setSize(24);
@@ -555,6 +565,26 @@
         buildCards();
       });
     }
+
+    // ===== 站点主题联动：图标默认描边/填充色随明暗主题切换 =====
+    // 仅同步仍等于"上一个默认 ink"的字段，用户自定义颜色保持不变。
+    (function () {
+      var prevInk = themeInk(); // shell.js 先执行，此处已反映初始主题
+      document.addEventListener('lambo:themechange', function () {
+        var nextInk = themeInk();
+        if (nextInk === prevInk) return;
+        var oldL = prevInk.toLowerCase();
+        THEME_INK_FIELDS.forEach(function (key) {
+          if ((state.colors[key] || '').toLowerCase() === oldL) state.colors[key] = nextInk;
+        });
+        DEFAULT_COLORS = makeDefaults(); // 清空配置将使用新主题默认色
+        prevInk = nextInk;
+        buildColorControls();
+        activeColor = (STYLE_FIELDS[state.style] || STYLE_FIELDS.outline)[0].key;
+        syncPicker(state.colors[activeColor]);
+        buildCards();
+      });
+    })();
 
     // ===== 卡片「三个点」操作菜单：复制/下载 SVG、PNG =====
     (function () {

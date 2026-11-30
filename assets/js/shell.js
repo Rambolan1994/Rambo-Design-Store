@@ -6,6 +6,50 @@
 (function () {
   'use strict';
 
+  /* ---------- 主题：日间 / 夜间（默认日间） ---------- */
+  var THEME_KEY = 'lambo-theme';
+  function readTheme() {
+    try { return localStorage.getItem(THEME_KEY) === 'dark' ? 'dark' : 'light'; }
+    catch (e) { return 'light'; }
+  }
+  function applyTheme(theme) {
+    var changed = document.documentElement.getAttribute('data-theme') !== theme;
+    document.documentElement.setAttribute('data-theme', theme);
+    // 通知页面内组件（如图标库默认色）随主题同步
+    if (changed) {
+      document.dispatchEvent(new CustomEvent('lambo:themechange', { detail: { theme: theme } }));
+    }
+    var btn = document.querySelector('.theme-toggle');
+    if (btn) {
+      var dark = theme === 'dark';
+      btn.setAttribute('aria-label', dark ? '切换到日间模式' : '切换到夜间模式');
+      btn.setAttribute('title', '当前：' + (dark ? '夜间' : '日间') + '模式');
+      btn.setAttribute('aria-pressed', dark ? 'true' : 'false');
+    }
+  }
+  // 脚本一加载即应用，缩短已选夜间用户的主题闪烁；首次访问默认日间
+  applyTheme(readTheme());
+
+  var THEME_SVG = {
+    sun: '<svg viewBox="0 0 20 20" fill="none"><circle cx="10" cy="10" r="3.1" stroke="currentColor" stroke-width="1.5"/><path d="M10 2.2v1.8M10 16v1.8M2.2 10H4M16 10h1.8M4.5 4.5l1.3 1.3M14.2 14.2l1.3 1.3M15.5 4.5l-1.3 1.3M5.8 14.2l-1.3 1.3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>',
+    moon: '<svg viewBox="0 0 20 20" fill="none"><path d="M16.7 12.9A7 7 0 0 1 7.1 3.3 7 7 0 1 0 16.7 12.9Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>'
+  };
+  function themeToggleHtml() {
+    return '<button class="theme-toggle" type="button" aria-label="切换主题" title="切换日间/夜间模式">' +
+      '<span class="theme-toggle__seg theme-toggle__seg--sun" aria-hidden="true">' + THEME_SVG.sun + '</span>' +
+      '<span class="theme-toggle__seg theme-toggle__seg--moon" aria-hidden="true">' + THEME_SVG.moon + '</span>' +
+      '</button>';
+  }
+  function bindThemeToggle() {
+    var btn = document.querySelector('.theme-toggle');
+    if (!btn) return;
+    btn.addEventListener('click', function () {
+      var next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+      applyTheme(next);
+      try { localStorage.setItem(THEME_KEY, next); } catch (e) {}
+    });
+  }
+
   var ICON = 'assets/icons/';
   // 侧栏图标内联 SVG：统一用 currentColor，激活时自动继承菜单文字的荧光绿，零色差
   var NAV_SVG = {
@@ -209,7 +253,10 @@
       return el(
         '<header class="topbar topbar--resources">' +
           '<div class="crumb"><span class="crumb__cur">' + label + '</span></div>' +
-          '<a class="topbar__consult" href="contact.html">合作咨询</a>' +
+          '<div class="topbar__right">' +
+            themeToggleHtml() +
+            '<a class="topbar__consult" href="contact.html">合作咨询</a>' +
+          '</div>' +
         '</header>'
       );
     }
@@ -219,6 +266,7 @@
           '<span class="crumb__sep">/</span>' +
           '<span class="crumb__cur">' + crumb + '</span></div>' +
         '<div class="topbar__right">' +
+          themeToggleHtml() +
           '<label class="search">' +
             '<span class="search__icon"><img src="' + ICON + 'i-search.svg" alt="" aria-hidden="true"></span>' +
             '<input type="search" placeholder="搜索作品、笔记、工具..." aria-label="搜索">' +
@@ -254,6 +302,10 @@
 
     var main = document.querySelector('.main');
     if (main) main.insertBefore(buildTopbar(conf.crumb, page), main.firstChild);
+
+    // 主题切换按钮：绑定点击并同步当前状态到图标标题
+    bindThemeToggle();
+    applyTheme(readTheme());
 
     // 让合约/筛选类交互统一可用
     if (window.LamboUI && typeof window.LamboUI.init === 'function') {
