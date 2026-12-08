@@ -97,22 +97,10 @@
     step = 360 / Math.max(items.length, 1);
   }
 
-  // 背景框撑满首屏，但为底部 CTA「聊聊合作」栏留出空间，让二者同处首屏
-  function fitViewportHeight() {
-    var panel = document.querySelector('.reel-view');
-    if (!panel || panel.offsetParent === null) return;
-    var cta = document.querySelector('.cta-block');
-    var content = document.querySelector('.works .content');
-    var gap = content ? (parseFloat(getComputedStyle(content).rowGap) || 40) : 40;
-    var ctaH = cta ? cta.getBoundingClientRect().height : 0;
-    var docTop = root.getBoundingClientRect().top + window.pageYOffset;
-    var bottomBreath = 20;
-    var h = Math.round(window.innerHeight - docTop - gap - ctaH - bottomBreath);
-    root.style.height = Math.max(280, h) + 'px';
-  }
-
+  // 背景框高度固定为 CSS 中的 740px，不再按视口高度动态计算
   function measure() {
-    fitViewportHeight();
+    // 清除可能残留的动态内联高度，交由 CSS 固定值控制
+    if (root.style.height) root.style.height = '';
     var rect = root.getBoundingClientRect();
     if (!rect.width || !rect.height) return;
     var room = CFG.captions ? CAPTION_SPACE : 0;

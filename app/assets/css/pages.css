@@ -98,8 +98,8 @@
 .works-gallery [hidden]{display:none!important;}
 
 /* —— Circular Carousel · 圆柱轮播（React Bits cylinder 预设复刻） —— */
-/* 背景框高度由 JS 按首屏剩余空间动态撑满；卡片尺寸仍按整圈投影计算 */
-.circular-carousel{--cc-fade:#000;--cc-radius:12px;position:relative;height:520px;min-height:280px;border-radius:var(--r-6);overflow:hidden;background:#0A0A0A;border:0;touch-action:pan-y;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent;outline:0;cursor:grab;}
+/* 背景框高度固定 740px（用户指定），不随视口高度变化；卡片尺寸仍按整圈投影计算 */
+.circular-carousel{--cc-fade:#000;--cc-radius:12px;position:relative;height:740px;min-height:280px;border-radius:var(--r-6);overflow:hidden;background:#0A0A0A;border:0;touch-action:pan-y;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent;outline:0;cursor:grab;}
 .circular-carousel.is-dragging{cursor:grabbing;}
 .circular-carousel:focus-visible{box-shadow:inset 0 0 0 2px rgba(158,255,0,.55);}
 .cc-view{position:absolute;inset:0;}
