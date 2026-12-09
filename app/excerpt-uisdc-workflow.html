@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>兰博设计摊</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;900&family=JetBrains+Mono:wght@400;500&family=Noto+Sans+SC:wght@400;500;600;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/tokens.css">
+<link rel="stylesheet" href="assets/css/base.css">
+<link rel="stylesheet" href="assets/css/pages.css">
+</head>
+<body class="article-detail" data-page="kb">
+<div class="app">
+  <main class="main">
+    <div class="content">
+
+      <a class="back-bar" href="knowledge.html#zhailu"><img src="assets/icons/i-arrow-back.svg" alt="">返回摘录</a>
+
+      <div class="article-layout">
+        <!-- 正文栏 -->
+        <article class="article-main">
+          <header class="article-head">
+            <span class="article-cat">摘录 · AI</span>
+            <h1 class="article-title">从生图到代码还原，我们把 AI×UI 完整流程跑通了</h1>
+            <p class="article-lead">用一个启动页 Demo 跑通「文字需求 → 草图 → 高保真原型 → 前端代码片段」完整链路：AI 生图、Figma MCP 绘制、设计师微调、代码生成、移动端预览，沉淀可复用的标准化 SOP。</p>
+            <div class="author-row">
+              <span class="author-avatar">A</span>
+              <div class="author-info"><span class="author-info__name">原文摘录 · 兰博整理</span><span class="author-info__meta">2026.12.08 · 优设网 · 10 min read</span></div>
+            </div>
+          </header>
+
+          <div class="article-divider"></div>
+
+          <blockquote class="article-quote">
+            <p>AI 时代，设计师最重要的能力，不只是会使用某个工具，而是能不能把不同工具组织成一套稳定的工作流。这条链路还不完美，但它已经跑通了。</p>
+          </blockquote>
+
+          <section class="chapter" id="ch1">
+            <h2 class="chapter__title">01 / 全文速览：AI × UI 全链路工作流</h2>
+            <p class="chapter__p">这次跑通的小闭环是：AI 生成效果图 → Figma MCP 绘制设计稿 → 设计师微调 → WorkBuddy 生成代码 → 移动端预览。最终目标是通过不同复杂度的页面，打通【文字需求——草图——高保真原型——前端代码片段】完整链路，输出可复用的标准化操作 SOP。</p>
+            <figure class="article-figure">
+              <img src="assets/images/excerpt-uisdc-workflow/01-overview.webp" alt="AI×UI 全链路工作流速览图：效果图、素材层、Figma、Code、Preview 五层结构" loading="lazy">
+              <figcaption>全文速览：从效果图到素材、Figma 结构、代码结构，最终到移动端预览</figcaption>
+            </figure>
+            <p class="chapter__p">具体目标包含四点：</p>
+            <ul class="chapter__list">
+              <li>提高界面初稿产出效率，减少重复性搭建工作；</li>
+              <li>验证 Figma 设计稿到代码页面的还原质量与调整成本；</li>
+              <li>逐步覆盖页面结构、组件、交互、状态和响应式适配；</li>
+              <li>沉淀团队可复用的设计规范、提示词、验收清单和操作 SOP。</li>
+            </ul>
+            <p class="chapter__p">测试结果是：简单页面基本可以 100% 还原，像图中复杂的按钮也通过代码绘制完成。接下来需要继续测试复杂页面的还原效果，以及如何组合才能让质量更高、速度更快、成本更低。</p>
+          </section>
+
+          <section class="chapter" id="ch2">
+            <h2 class="chapter__title">02 / 从文字需求到草图</h2>
+            <p class="chapter__p">第一个阶段主要为了跑通整个流程，于是我们在网上找了一个简单的启动页进行演示。输入了简单的关键词，先让 GPT image2 生成效果图。</p>
+            <p class="chapter__p">在有参考图的情况下，只需要输入简单的关键词，就能快速生成草图。你只要告诉 AI：</p>
+            <ul class="chapter__list">
+              <li>页面是什么类型；</li>
+              <li>尺寸是多少；</li>
+              <li>有哪些内容；</li>
+              <li>插图元素有什么；</li>
+              <li>风格、颜色是什么。</li>
+            </ul>
+            <figure class="article-figure">
+              <img src="assets/images/excerpt-uisdc-workflow/case-02.webp" alt="生成草图时需要给出的页面类型、尺寸、内容、插图与风格五项要素" loading="lazy">
+              <figcaption>生成草图前，先把页面类型、尺寸、内容、插图与风格五项要素说明白</figcaption>
+            </figure>
+            <p class="chapter__p">它就能很快生成一张接近目标方向的效果图，效果图确定之后，就进入下一步：把它还原成 Figma 设计稿。</p>
+          </section>
+
+          <section class="chapter" id="ch3">
+            <h2 class="chapter__title">03 / 用 Figma MCP 绘制设计稿</h2>
+            <p class="chapter__p">目前，Figma MCP 基本能够将简单页面的效果图直接绘制成设计稿。</p>
+            <h3 class="chapter__subtitle">1. 把完整效果图直接交给 Figma MCP</h3>
+            <p class="chapter__p">在左下角添加 figma mcp 的插件，输入提示词，要求他将图片在 figma 中绘制出来，要求分层处理，状态栏调用 ios 的状态栏，页面尺寸为 750。</p>
+            <p class="chapter__p">这种方式的优势很明显：它能够把页面结构生成出来。背景、状态栏、标题、按钮、分页器，都可以在 Figma 中完成基础搭建，图层按钮也是全部通过绘制完成的。</p>
+            <figure class="article-figure">
+              <img src="assets/images/excerpt-uisdc-workflow/case-05.webp" alt="Figma MCP 根据完整效果图生成分层设计稿的提示词与结果" loading="lazy">
+              <figcaption>完整效果图交给 Figma MCP：结构能生成，但插图还原度有限</figcaption>
+            </figure>
+            <p class="chapter__p">但它的问题也很明显：结构虽然有了，但插图还原度不够，边缘容易出现锯齿，分辨率也不高，箭头使用 svg 绘制，也没有还原。尤其是带有 3D 质感、渐变、半透明和复杂光影的插图，直接让 Figma MCP 重画，现阶段很难达到原图质量。</p>
+            <h3 class="chapter__subtitle">2. 插图如何高质量绘制到 Figma 中</h3>
+            <p class="chapter__p">我目前采取的方式是，先让 AI 将插图分层，然后再交给 Figma MCP 合并。先告诉 AI 哪些视觉内容需要单独导出，接着 AI 会将其进行分层，然后把分层的图片发给 AI，添加 figma MCP 以及 figma 绘制连接，AI 开始在 Figma 中搭建页面。</p>
+            <figure class="article-figure">
+              <img src="assets/images/excerpt-uisdc-workflow/case-08.webp" alt="从启动页中分离出的数字 8 与吉祥物透明插图素材" loading="lazy">
+              <figcaption>插图分层后单独导出，界面中的数字与吉祥物可直接作为透明素材保留</figcaption>
+            </figure>
+            <p class="chapter__p">通过这样的方式，界面中需要的插图，就可以直接分离出来，质量会高很多。因为数字、吉祥物、特殊字体和装饰效果，都可以作为透明 PNG 保留，不需要让 Figma MCP 使用矢量图形重新猜一遍。</p>
+            <p class="chapter__p">但它也有一个问题：如果只提供分层素材，AI 未必会完整生成界面结构。它可能只是把几张图片放进 Figma，而不会主动建立标准的文字、按钮、布局和组件。所以，一种方式保住了界面结构，却损失了插图质量；另一种方式保住了插图质量，却没有完整还原界面。</p>
+            <p class="chapter__p">最后我们发现，真正好用的方案并不是二选一，而是把两种方式合并起来。</p>
+          </section>
+
+          <section class="chapter" id="ch4">
+            <h2 class="chapter__title">04 / 在 Figma 里合并，才是目前质量最高的方案</h2>
+            <p class="chapter__p">我们最后采用的处理方式是：将上面 Figma MCP 根据完整效果图生成的页面结构，和生成的高清透明素材，最后综合成一张高质量的设计稿。</p>
+            <figure class="article-figure">
+              <img src="assets/images/excerpt-uisdc-workflow/case-11.webp" alt="Figma 中合并页面结构与高清透明素材后的多张设计稿对比" loading="lazy">
+              <figcaption>合并方案：既保留完整页面结构，又保住插图质量</figcaption>
+            </figure>
+            <p class="chapter__p">这一步仍然需要设计师微调。因为 AI 生成到 Figma 里的文件，距离标准设计稿还有差距。例如间距不规范、图标 svg 绘制不标准、文字样式没有统一。</p>
+            <div class="quote-card">
+              <span class="quote-card__t">「 结构由完整效果图生成，插图由分层透明素材补齐，最后由设计师统一间距、图标与文字样式。 」</span>
+              <span class="quote-card__by">— 原文工作流整理</span>
+            </div>
+          </section>
+
+          <section class="chapter" id="ch5">
+            <h2 class="chapter__title">05 / 从设计稿到代码，这次复杂按钮也还原了</h2>
+            <p class="chapter__p">Figma 文件整理完成后，我又继续测试了 Codex、WorkBuddy 和 CodeBuddy，让它们读取设计稿和切图文件，再生成前端页面。</p>
+            <p class="chapter__p">这次让我最惊喜的是：复杂按钮也被还原出来了。它没有把整张启动页直接贴成一张图片。主插图使用了导出的高清资源，标题、说明文字、按钮、分页器等页面元素则进入了真实代码结构。</p>
+            <figure class="article-figure">
+              <img src="assets/images/excerpt-uisdc-workflow/case-03.webp" alt="启动页还原效果与浏览器开发者工具中的真实 button 元素及 CSS" loading="lazy">
+              <figcaption>从开发者工具可见：按钮是真正的 button 元素，渐变、圆角、阴影和按压反馈由 CSS 完成</figcaption>
+            </figure>
+            <h3 class="chapter__subtitle">1. Codex 如何进行代码还原</h3>
+            <p class="chapter__p">如果你使用的是 Codex 可以直接连接 figma mcp，从设计稿拉取速度，和还原质量都还不错。我并没有太标准的提示词，添加站点插件、figma mcp、设计稿连接给他后，直接语音对他说如何实现即可。就这样他就能生成还原度 90% 的静态页面。</p>
+            <p class="chapter__p">当然也可以下载 VS Code 编辑器进行对话，你可以查看项目代码和资料，同时速度也会高一点。</p>
+            <h3 class="chapter__subtitle">2. WorkBuddy / CodeBuddy 如何进行代码还原</h3>
+            <p class="chapter__p">如果你使用 WorkBuddy / Codebuddy，我开始尝试了 Work Buddy 连接 Figma MCP，安装稍微有点费劲，我推荐你直接问 AI，根据引导一步步完成就可以了。</p>
+            <p class="chapter__p">如果你没耐心操作，也可以将设计稿用 figma 里面的 Heron Handoff 插件，导出切图标注文件，这里记得插图一定要添加 Export，这样的方式 AI 也是可以识别的，而且识别的质量也非常高，消耗的 token 也比较少，拉取设计稿的速度还快很多。</p>
+            <p class="chapter__p">接着就可以打开 work buddy，新建一个项目，同时搭建好环境，这里和 codex 一样，让 AI 帮你搭建就可以了。提示词和 codex 也一样，直接语音和他说你的交互说明即可。</p>
+            <figure class="article-figure">
+              <img src="assets/images/excerpt-uisdc-workflow/case-16.webp" alt="WorkBuddy 中读取切图标注文件并生成前端页面的过程" loading="lazy">
+              <figcaption>通过切图标注文件让 AI 识别设计稿，识别质量高且 token 消耗更少</figcaption>
+            </figure>
+          </section>
+
+          <section class="chapter" id="ch6">
+            <h2 class="chapter__title">06 / AI 代码还原工具怎么选</h2>
+            <p class="chapter__p">前期我建议大家各家的 AI 都去试试，我这次主要尝试了 Codex、WorkBuddy、Codebuddy，对于设计师来说相对比较简单，安装就可以直接使用。</p>
+            <h3 class="chapter__subtitle">1. Codex / ChatGPT 套餐</h3>
+            <p class="chapter__p">Codex / Chatgpt 如果大家使用频率比较高，推荐大家买 20 刀一个月，Codex 也能共用额度，对于日常使用基本够用，当然如果不够，也可以连接 deepseek 使用。</p>
+            <h3 class="chapter__subtitle">2. WorkBuddy 套餐</h3>
+            <p class="chapter__p">WorkBuddy / Codebuddy 这两个可以通用，注册就送 2000 分，体验版每个月有 500 积分，这个免费量还是比较大，如果你只想体验，我推荐大家下载来体验即可。</p>
+          </section>
+
+          <section class="chapter" id="ch7">
+            <h2 class="chapter__title">07 / 总结：设计师的价值转向工作流</h2>
+            <p class="chapter__p">走完整个 Demo 之后，我最大的感受并不是「AI 已经可以替设计师工作了」，而是设计师的工作重心正在发生变化。</p>
+            <p class="chapter__p">以前我们花很多时间找素材、抠图、搭页面、调间距、切图，再把设计稿一点点翻译成开发能够理解的内容。现在，AI 已经开始接手其中一部分执行工作。</p>
+            <p class="chapter__p">但它仍然不会自动知道：什么样的视觉方向最适合产品，哪些图层未来需要复用，哪些元素必须可编辑，页面应该使用什么技术方案，什么程度的还原才算可以交付。这些依然需要设计师判断。</p>
+            <p class="chapter__p">所以，我现在越来越相信：AI 时代，设计师最重要的能力，不只是会使用某个工具，而是能不能把不同工具组织成一套稳定的工作流。</p>
+            <p class="chapter__p">当这条工作流搭建完成后，我们减少的不是设计本身，而是那些反复、机械、消耗精力的工作。AI × UI 工作流真正值得期待的地方，不是「一句话生成一个 App」，而是设计师终于可以用更短的时间，把一个想法推进到能够看见、能够体验、能够继续开发的阶段。</p>
+            <div class="quote-card">
+              <span class="quote-card__t">「 结构 → 素材 → 合并 → 代码 → 预览。把不同工具组织成一套稳定工作流，才是 AI 时代设计师的核心能力。 」</span>
+              <span class="quote-card__by">— 原文工作流整理</span>
+            </div>
+          </section>
+
+          <div class="article-tags">
+            <span class="article-tags__label">标签</span>
+            <span class="chip chip--blue">AI</span>
+            <span class="chip">Figma MCP</span>
+            <span class="chip chip--orange">GPT Image 2</span>
+            <span class="chip">Codex</span>
+            <span class="chip">WorkBuddy</span>
+            <span class="chip">设计工作流</span>
+          </div>
+        </article>
+
+        <!-- 右侧目录 -->
+        <aside class="toc" aria-label="文章目录">
+          <span class="toc__label">目录 / CONTENTS</span>
+          <nav class="toc__list">
+            <span class="toc__link is-active" data-target="ch1">01&nbsp;&nbsp;全文速览：AI × UI 全链路工作流</span>
+            <span class="toc__link" data-target="ch2">02&nbsp;&nbsp;从文字需求到草图</span>
+            <span class="toc__link" data-target="ch3">03&nbsp;&nbsp;用 Figma MCP 绘制设计稿</span>
+            <span class="toc__link" data-target="ch4">04&nbsp;&nbsp;在 Figma 里合并，才是目前质量最高的方案</span>
+            <span class="toc__link" data-target="ch5">05&nbsp;&nbsp;从设计稿到代码，这次复杂按钮也还原了</span>
+            <span class="toc__link" data-target="ch6">06&nbsp;&nbsp;AI 代码还原工具怎么选</span>
+            <span class="toc__link" data-target="ch7">07&nbsp;&nbsp;总结：设计师的价值转向工作流</span>
+          </nav>
+          <div class="toc__divider"></div>
+          <span class="toc__meta">文章信息</span>
+          <span class="toc__meta-v">整理 2026.12.08</span>
+          <span class="toc__meta-v">阅读时长 10 分钟</span>
+          <span class="toc__meta-v toc__meta-v--accent">分类 · AI</span>
+          <span class="toc__meta-v">来源 · 优设网</span>
+          <a class="inline-link" href="https://www.uisdc.com/figma-workflow-prototype" target="_blank" rel="noopener">查看原文 ↗</a>
+        </aside>
+      </div>
+
+    </div>
+  </main>
+</div>
+<script src="assets/js/shell.js"></script>
+<script src="assets/js/spotlight-card.js"></script>
+<script src="assets/js/interactions.js"></script>
+</body>
+</html>
