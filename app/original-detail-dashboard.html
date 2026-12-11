@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>兰博设计摊</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;900&family=JetBrains+Mono:wght@400;500&family=Noto+Sans+SC:wght@400;500;600;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/tokens.css">
+<link rel="stylesheet" href="assets/css/base.css">
+<link rel="stylesheet" href="assets/css/pages.css">
+</head>
+<body class="article-detail" data-page="original-ai">
+<div class="app">
+  <main class="main">
+    <div class="content">
+
+      <a class="back-bar" href="original.html#yuanchuang"><img src="assets/icons/i-arrow-back.svg" alt="">返回原创</a>
+
+      <div class="article-layout">
+        <!-- 正文栏 -->
+        <article class="article-main">
+          <header class="article-head">
+            <span class="article-cat">原创 · AI 工具实践</span>
+            <h1 class="article-title">模型不会拆图层，我也做出了 3360×945 的红砖厂风可视化大屏</h1>
+            <p class="article-lead">不依赖图层拆分模型，直接用 AI 输出 HTML 版大屏；代码写不出来的视觉风格，就让 AI 生成图片充当背景、材质与图标，再一轮轮提要求逼近目标效果。</p>
+            <div class="author-row">
+              <span class="author-avatar">兰</span>
+              <div class="author-info"><span class="author-info__name">兰博</span><span class="author-info__meta">2026.12.11 · 原创 AI 工具实践 · 6 min read</span></div>
+            </div>
+          </header>
+
+          <div class="article-divider"></div>
+
+          <section class="chapter" id="ch1">
+            <h2 class="chapter__title">01 / 旧路径的局限：先生成 AI 概念图，再拆分图层</h2>
+            <p class="chapter__p">前几次用 AI 做 UI 设计，我的思路都是先让 AI 生成一张满意的 UI 图，再按图层拆成分层图片，最后在设计软件里还原成可编辑的设计稿。</p>
+            <p class="chapter__p">但这条路只有具备图层拆分能力的模型才走得通：这类模型大多要付费，而且有这项技术的多是国外模型。就我目前知道的，国内能做图层拆分的是 Lovart 这个软件、千问，以及 happywan 这个模型。</p>
+            <p class="chapter__p">我现在用的是 <span class="mono">WorkBuddy</span>，它每天能领免费积分，所以我就琢磨了一下：怎么用这个软件里现有的模型，做一块风格强烈的可视化大屏。</p>
+          </section>
+
+          <section class="chapter" id="ch2">
+            <h2 class="chapter__title">02 / 新路径：直接让 AI 做 HTML 版大屏</h2>
+            <p class="chapter__p">代码做不出来的视觉风格，就让 AI 生成图片来充当材质和元素，再一轮轮提要求逼近目标效果。我先给 AI 喂了这样一段提示词：</p>
+            <blockquote class="article-quote">以这张图为背景底图，帮我设计一张可视化大屏数据驾驶舱，分辨率为 3360×945，是一个服务园区运营和值守管理。顶部为大标题「广州 1935 产业园数智驾驶舱」；中央为园区三维场景，中间透底，两边渐变的样式；左侧有园区运营概况「日活人数、入驻人数、园区访客」，服务访问量变化趋势、热门服务访问量排行；右侧有四个 tab，分别是「企伴服务、会议室预约、报事报修、物品放行」，以及企伴服务飞行分布、园区企业服务变化趋势、各栋楼企伴服务变化趋势；底部是菜单栏「园区概况、智慧招商、智慧运营、智慧停车、智慧能耗、智慧安防、智慧物联」。整体视觉风格要带有一种厚重的红砖发电厂风格。</blockquote>
+            <p class="chapter__p">提示词里我把大屏要展示的信息、参考图和想要的风格都交代清楚了。模型选的是 <span class="mono">DeepSeek V4.1 Flash</span>，跑了 17 分钟，直接给了我一个成品 HTML 文件。</p>
+            <figure class="article-figure">
+              <img src="assets/images/original-dashboard/1.jpg" alt="广州 1935 产业园数智驾驶舱红砖厂风格可视化大屏" loading="lazy">
+              <figcaption>FIG 01 · 3360×945 园区运营可视化大屏 · 红砖发电厂风格</figcaption>
+            </figure>
+            <p class="chapter__p">当然，你们现在看到的这版，是我后面又对话调整了好几次的结果。中途我换掉了顶部标题：原本只是一行普通宋体字，我觉得不好看，就让 AI 生成一张有设计感的艺术字图片贴上去，出来的字体带金属和历史质感，我还挺满意。</p>
+            <p class="chapter__p">两侧面板最初的做法，是在标题区压一块黑色背景，上下再各加一条红砖石条，一个小面板被占掉太多位置，内容都挤不下。我改成把红砖石用作面板标题的背景，底部只留一点红砖石包边，红砖厂的元素反而更足。后来我又让 AI 把中间的底图调亮了一些——原来那版太暗，看不清。</p>
+            <p class="chapter__p">另外，我给每个小面板的右上角都加了月度、年度筛选；面板底色改成半透明，让它和中间的模型融在一起，不那么割裂，整体性也更强。</p>
+          </section>
+
+          <section class="chapter" id="ch3">
+            <h2 class="chapter__title">03 / 总结</h2>
+            <p class="chapter__p">以前我认定：用 AI 做大屏，必须先生成概念图，再靠 AI 拆图层还原到代码里。模型不会拆图层，这条路就断了。</p>
+            <p class="chapter__p">这次换了个走法——直接让 AI 输出 HTML 版大屏；代码写不出来的视觉效果，就让它生成图片来当背景、当材质、当图标。效果一样能到位，剩下的只是多提几轮要求、一点点改到满意。</p>
+            <p class="chapter__p">真要交付给开发，也可以让 AI 把这个 HTML 文件还原进设计软件，再出正式的交付物。</p>
+          </section>
+
+          <div class="quote-card">
+            <span class="quote-card__t">「 模型不会拆图层没关系，直接让 AI 输出 HTML，用生成图片补足代码写不出的视觉风格。 」</span>
+            <span class="quote-card__by">— 原创 AI 工具实践</span>
+          </div>
+
+          <div class="article-tags">
+            <span class="article-tags__label">标签</span>
+            <span class="chip chip--purple">AI 工具</span>
+            <span class="chip chip--blue">可视化大屏</span>
+            <span class="chip chip--orange">DeepSeek</span>
+          </div>
+
+        </article>
+
+        <!-- 右侧目录 -->
+        <aside class="toc" aria-label="文章目录">
+          <span class="toc__label">目录 / CONTENTS</span>
+          <nav class="toc__list">
+            <span class="toc__link is-active" data-target="ch1">01&nbsp;&nbsp;旧路径的局限</span>
+            <span class="toc__link" data-target="ch2">02&nbsp;&nbsp;HTML 版大屏</span>
+            <span class="toc__link" data-target="ch3">03&nbsp;&nbsp;总结</span>
+          </nav>
+          <div class="toc__divider"></div>
+          <span class="toc__meta">文章信息</span>
+          <span class="toc__meta-v">发布于 2026.12.11</span>
+          <span class="toc__meta-v">阅读时长 6 分钟</span>
+          <span class="toc__meta-v toc__meta-v--accent">分类 · AI 工具实践</span>
+        </aside>
+      </div>
+
+    </div>
+  </main>
+</div>
+<script src="assets/js/shell.js"></script>
+<script src="assets/js/interactions.js"></script>
+</body>
+</html>

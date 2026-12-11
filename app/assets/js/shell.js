@@ -26,7 +26,12 @@
         { label: '原创', href: 'original.html#yuanchuang' }
       ] },
     { key: 'images',  label: '图片收藏', icon: 'i-image.svg',   href: 'images.html' },
-    { key: 'resources', label: '资源库', icon: 'i-resource.svg', href: 'resources.html' },
+    { key: 'resources', label: '资源库', icon: 'i-resource.svg', href: 'resources.html',
+      children: [
+        { label: '软件资源', href: 'software.html' },
+        { label: '插件资源', href: 'plugin.html' },
+        { label: '图标资源', href: 'icon.html' }
+      ] },
     { key: 'toolbox',    label: '工具箱',   icon: 'i-toolbox.svg',  href: 'toolbox.html' },
     { key: 'works',   label: '作品集',   icon: 'i-works.svg',   href: 'works.html' },
     { key: 'about',   label: '关于我',   icon: 'i-about.svg',   href: 'about.html' },
@@ -40,6 +45,9 @@
     kb:          { active: 'kb',      crumb: '知识库' },
     'kb-detail': { active: 'kb',      crumb: '知识库' },
     resources:   { active: 'resources', crumb: '资源库' },
+    software:    { active: 'resources', crumb: '软件资源' },
+    plugin:      { active: 'resources', crumb: '插件资源' },
+    icon:        { active: 'resources', crumb: '资源库 / 图标资源' },
     original:      { active: 'kb',    crumb: '原创' },
     'original-ui': { active: 'kb',    crumb: '原创' },
     'original-side': { active: 'kb',  crumb: '原创' },
@@ -60,8 +68,17 @@
     return t.content.firstChild;
   }
 
+  // 二级菜单高亮：按目标页面文件 + hash 判定（软件/插件已是独立页面）
+  function subIsActive(href) {
+    var target = String(href || '').split('#');
+    var file = target[0];
+    var targetHash = target[1] ? '#' + target[1] : '';
+    var currentFile = window.location.pathname.split('/').pop() || 'index.html';
+    if (file !== currentFile) return false;
+    return targetHash ? window.location.hash === targetHash : !window.location.hash;
+  }
+
   function buildSidebar(active) {
-    var hash = window.location.hash;
     var navHtml = MENU.map(function (m) {
       var on = m.key === active;
       var hasChildren = !!(m.children && m.children.length);
@@ -73,7 +90,7 @@
         '</a>';
       if (m.children && m.children.length) {
         var sub = m.children.map(function (c) {
-          var subOn = hash === '#' + c.href.split('#')[1];
+          var subOn = subIsActive(c.href);
           return '<a class="nav__subitem' + (subOn ? ' is-active' : '') + '" href="' + c.href + '">' +
             '<span class="nav__subdot"></span><span class="nav__sublabel">' + c.label + '</span></a>';
         }).join('');
@@ -186,9 +203,9 @@
   }
 
   function buildTopbar(crumb, page) {
-    // 资源库 / 图片编辑页顶栏按设计稿收敛：仅面包屑 + 合作咨询
-    if (page === 'resources' || page === 'image-editor') {
-      var label = page === 'resources' ? '资源库' : crumb;
+    // 资源库及其二级页 / 图片编辑页顶栏按设计稿收敛：仅面包屑 + 合作咨询
+    if (page === 'resources' || page === 'software' || page === 'plugin' || page === 'icon' || page === 'image-editor') {
+      var label = crumb;
       return el(
         '<header class="topbar topbar--resources">' +
           '<div class="crumb"><span class="crumb__cur">' + label + '</span></div>' +
@@ -225,6 +242,15 @@
     var sidebar = buildSidebar(conf.active);
     app.insertBefore(sidebar, app.firstChild);
     initMobileNav(sidebar);
+
+    // 二级菜单高亮：按当前页面（含 hash）实时同步
+    function syncSubActive() {
+      Array.prototype.slice.call(sidebar.querySelectorAll('.nav__subitem')).forEach(function (s) {
+        s.classList.toggle('is-active', subIsActive(s.getAttribute('href')));
+      });
+    }
+    syncSubActive();
+    window.addEventListener('hashchange', syncSubActive);
 
     var main = document.querySelector('.main');
     if (main) main.insertBefore(buildTopbar(conf.crumb, page), main.firstChild);

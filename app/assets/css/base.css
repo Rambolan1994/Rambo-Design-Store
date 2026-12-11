@@ -82,11 +82,13 @@ img{display:block;max-width:100%;}
   color:var(--text-4);transition:background .2s ease,color .2s ease;
 }
 .nav__subitem:hover{background:rgba(255,255,255,.035);color:var(--text-2);}
-.nav__subitem.is-active{color:var(--signal);}
+.nav__subitem.is-active{color:var(--signal);background:transparent;}
 .nav__subdot{width:4px;height:4px;flex:0 0 4px;border-radius:50%;background:currentColor;opacity:.6;}
 .nav__subitem.is-active .nav__subdot{opacity:1;box-shadow:0 0 6px rgba(158,255,0,.5);}
 .nav__sublabel{font-size:13px;font-weight:400;}
 .nav__subitem.is-active .nav__sublabel{font-weight:500;}
+/* 资源库二级菜单锚点：不占空间，滚动时避开顶部栏 */
+.nav-anchor{display:block;height:0;overflow:hidden;scroll-margin-top:88px;}
 .sidebar__spacer{flex:1;}
 .sidebar__foot{
   display:flex;flex-direction:column;gap:14px;
