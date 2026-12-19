@@ -61,6 +61,7 @@
 .cat-eff{color:var(--cat-orange);background:rgba(246,173,85,.12);border-color:rgba(246,173,85,.28);}
 .cat-ai{color:var(--cat-purple);background:rgba(183,148,244,.12);border-color:rgba(183,148,244,.28);}
 .cat-essay{color:var(--cat-blue);background:rgba(99,179,237,.12);border-color:rgba(99,179,237,.28);}
+.cat-oss{color:var(--cat-cyan);background:rgba(79,209,197,.12);border-color:rgba(79,209,197,.28);}
 
 /* 工具卡 */
 .tool-card{background:var(--bg-card);border:1px solid var(--line);border-radius:var(--r-6);padding:16px;display:flex;flex-direction:column;gap:12px;transition:transform .22s ease,border-color .22s ease;}

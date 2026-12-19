@@ -1,7 +1,7 @@
 /* ============================================================
    兰博设计摊 · 全站搜索索引数据
    ------------------------------------------------------------
-   125 条内容索引，来源：works / knowledge / original / toolbox /
+   129 条内容索引，来源：works / knowledge / original / toolbox /
    bookmarks / software / plugin 页面卡片，外加功能入口页。
    字段：type(类型) title(标题) desc(描述) cat(分类)
          href(详情链接) icon(图标标识) date(更新标记)
@@ -16,6 +16,7 @@ window.LAMBO_SEARCH_DATA = [
   {"type":"作品","title":"代言家 · 企业品牌官网","desc":"品牌形象 · 业务能力 · 案例","cat":"品牌设计","href":"work-detail-daijiayi.html","icon":"works","date":"2026"},
   {"type":"作品","title":"界面练习 · UI Practice","desc":"电商 · 内容 · 工具类界面","cat":"品牌设计","href":"work-detail-practice.html","icon":"works","date":"2026"},
   {"type":"作品","title":"迅即屏发 · 讯飞智能家居设计","desc":"灯光 · 空调 · 窗帘 · 场景模式","cat":"移动应用","href":"work-detail-xunji.html","icon":"works","date":"2026"},
+  {"type":"笔记","title":"Sculta：专为 AI 智能体设计的开源 3D 建模引擎","desc":"纯 Rust 编写、体积不到 2MB，内置建模、材质、无 GPU 预览渲染与 GLB / STL / 3MF 导出，配合 Sculta-Pipe 与 MCP 让 AI 智能体端到端完成建模。","cat":"开源项目","href":"excerpt-sculta.html","icon":"notes","date":"2026"},
   {"type":"笔记","title":"从生图到代码还原，AI×UI 完整流程跑通了","desc":"用启动页 Demo 跑通文字需求到前端代码的链路：生图、Figma MCP 绘制、插图分层、合并设计稿、代码还原与移动端预览。","cat":"AI","href":"excerpt-uisdc-workflow.html","icon":"notes","date":"2026"},
   {"type":"笔记","title":"AI 做大屏风格稿，附提示词","desc":"把大屏提示词拆成 6 步：定行业、写目标、固定信息架构、具体风格词、写禁止项、人工检查，附一段可直接套用的完整提示词。","cat":"AI","href":"excerpt-aiscreen-prompt.html","icon":"notes","date":"2026"},
   {"type":"笔记","title":"AI 辅助 UI 设计实战：从参考图到设计稿","desc":"原图定业务、参考图定风格：用 6 步跑通概念稿、局部排版收敛、背景与图形拆分、SVG 图标重绘，最后回到 Figma 完成交付。","cat":"AI","href":"excerpt-uisdc-reference.html","icon":"notes","date":"2026"},
@@ -131,6 +132,9 @@ window.LAMBO_SEARCH_DATA = [
   {"type":"网站","title":"Creatica","desc":"抽象几何图形生成器 · creatica.app","cat":"流体渐变SVG背景","href":"https://creatica.app/","icon":"sites","date":"2026"},
   {"type":"网站","title":"3322软件站","desc":"绿色软件下载站 · 32r.com","cat":"其他","href":"https://www.32r.com/","icon":"sites","date":"2026"},
   {"type":"网站","title":"张洪Heo","desc":"设计科技分享博客 · blog.zhheo.com","cat":"个人网站","href":"https://blog.zhheo.com/","icon":"sites","date":"2026"},
+  {"type":"网站","title":"Swingverse","desc":"浏览器 3D 摆荡游戏，在夕阳都市中穿梭塔楼、竞速计时 · swingverse.app","cat":"游戏","href":"https://swingverse.app/","icon":"sites","date":"2026"},
+  {"type":"网站","title":"水族馆 Aquarium","desc":"浏览器 3D 水族馆，可喂食钓鱼、自建水槽并分享，支持 VR 与免费 3D 素材 · cda-social.github.io/aquarium","cat":"游戏","href":"https://cda-social.github.io/aquarium/","icon":"sites","date":"2026"},
+  {"type":"资源","title":"Sculta","desc":"纯 Rust 无头 3D 建模引擎，约 1.7 MB，面向 AI 智能体提供声明式建模语言、CLI、WASM 与 MCP 服务。","cat":"建模引擎","href":"software.html","icon":"resource","date":"2026"},
   {"type":"资源","title":"Sketch 2026.3.1","desc":"macOS 平台矢量 UI 设计工具，支持原型、协作与设计系统管理。","cat":"设计软件","href":"software.html","icon":"resource","date":"2026"},
   {"type":"资源","title":"Swarm Rebuild 插件","desc":"Chrome 扩展，将网页解构为画布并由多光标自动重建，适合演示录屏。","cat":"插件","href":"plugin.html","icon":"resource","date":"2026"}
 ];
